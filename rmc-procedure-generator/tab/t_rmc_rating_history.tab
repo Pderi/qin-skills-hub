@@ -1,0 +1,14 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_RATING_HISTORY
+-- 说明:   评级变更历史记录表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+CLIENT_ID       VARCHAR2(80)                              客户编号
+OLD_LEVEL       VARCHAR2(10)                              变更前等级
+NEW_LEVEL       VARCHAR2(10)                              变更后等级
+CHANGE_DATE     VARCHAR2(8)                               变更日期(YYYYMMDD)
+CHANGE_USER     VARCHAR2(80)                              变更操作人
+CHANGE_TYPE     VARCHAR2(20)        DEFAULT 'AUTO'        变更类型(AUTO=自动,MANUAL=人工)
+REMARK          VARCHAR2(500)                             变更原因/备注

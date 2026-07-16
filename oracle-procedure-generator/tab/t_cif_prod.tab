@@ -1,0 +1,49 @@
+create table SETT.T_CIF_PROD
+(
+  ds_date            CHAR(8) not null,
+  unique_id          VARCHAR2(64) not null,
+  branch_no          VARCHAR2(6),
+  prod_full_name     VARCHAR2(100),
+  prod_name          VARCHAR2(50),
+  prod_type          VARCHAR2(60),
+  prod_code          VARCHAR2(18),
+  prod_enddate       CHAR(8),
+  manager_name       VARCHAR2(120),
+  manager_id_type    CHAR(1),
+  manager_id_no      VARCHAR2(40),
+  manager_id_enddate CHAR(8),
+  sc_dict_info       VARCHAR2(2000),
+  data_source        CHAR(4)
+)
+nologging;
+comment on table SETT.T_CIF_PROD
+  is '产品客户信息盘后表-V8.1.8.0';
+comment on column SETT.T_CIF_PROD.ds_date
+  is '采集日期';
+comment on column SETT.T_CIF_PROD.unique_id
+  is '唯一客户编码';
+comment on column SETT.T_CIF_PROD.branch_no
+  is '分支机构';
+comment on column SETT.T_CIF_PROD.prod_full_name
+  is '产品全称';
+comment on column SETT.T_CIF_PROD.prod_name
+  is '产品简称';
+comment on column SETT.T_CIF_PROD.prod_type
+  is '产品类别1206';
+comment on column SETT.T_CIF_PROD.prod_code
+  is '产品编码';
+comment on column SETT.T_CIF_PROD.prod_enddate
+  is '产品到期日期';
+comment on column SETT.T_CIF_PROD.manager_name
+  is '资产管理人名称';
+comment on column SETT.T_CIF_PROD.manager_id_type
+  is '资产管理人证件类型1041';
+comment on column SETT.T_CIF_PROD.manager_id_no
+  is '资产管理人证件号码';
+comment on column SETT.T_CIF_PROD.manager_id_enddate
+  is '资产管理人证件有效期限到期日';
+comment on column SETT.T_CIF_PROD.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_CIF_PROD.data_source
+  is '数据来源';
+

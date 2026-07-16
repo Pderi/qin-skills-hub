@@ -1,0 +1,57 @@
+create table SETT.T_NOR_BANKACCOUNT
+(
+  client_id      VARCHAR2(20),
+  branch_no      VARCHAR2(6) not null,
+  fund_account   VARCHAR2(20) not null,
+  bank_no        VARCHAR2(6) not null,
+  bank_account   VARCHAR2(32),
+  money_type     CHAR(1) not null,
+  open_date      CHAR(8),
+  account_status CHAR(1),
+  id_type        CHAR(1),
+  id_no          VARCHAR2(50),
+  data_source    CHAR(4),
+  ds_date        CHAR(8),
+  unique_id      VARCHAR2(64),
+  sc_dict_info   VARCHAR2(2000),
+  client_name    VARCHAR2(200)
+)
+nologging;
+comment on table SETT.T_NOR_BANKACCOUNT
+  is '银行账户信息表-V8.2.6.0';
+comment on column SETT.T_NOR_BANKACCOUNT.client_id
+  is '客户号';
+comment on column SETT.T_NOR_BANKACCOUNT.branch_no
+  is '分支机构';
+comment on column SETT.T_NOR_BANKACCOUNT.fund_account
+  is '资金账户';
+comment on column SETT.T_NOR_BANKACCOUNT.bank_no
+  is '银行代码';
+comment on column SETT.T_NOR_BANKACCOUNT.bank_account
+  is '银行账户';
+comment on column SETT.T_NOR_BANKACCOUNT.money_type
+  is '币种1101';
+comment on column SETT.T_NOR_BANKACCOUNT.open_date
+  is '开户日期';
+comment on column SETT.T_NOR_BANKACCOUNT.account_status
+  is '账户状态1000';
+comment on column SETT.T_NOR_BANKACCOUNT.id_type
+  is '证件类型1041';
+comment on column SETT.T_NOR_BANKACCOUNT.id_no
+  is '证件号码';
+comment on column SETT.T_NOR_BANKACCOUNT.data_source
+  is '数据来源';
+comment on column SETT.T_NOR_BANKACCOUNT.ds_date
+  is '采集日期';
+comment on column SETT.T_NOR_BANKACCOUNT.unique_id
+  is '唯一客户编号';
+comment on column SETT.T_NOR_BANKACCOUNT.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_NOR_BANKACCOUNT.client_name
+  is '账户名称';
+create index SETT.IDX_NOR_BANKACCOUNT on SETT.T_NOR_BANKACCOUNT (CLIENT_ID, FUND_ACCOUNT)
+  nologging;
+alter table SETT.T_NOR_BANKACCOUNT
+  add constraint PK_NOR_BANKACCOUNT primary key (FUND_ACCOUNT, BANK_NO, MONEY_TYPE, BRANCH_NO);
+alter index SETT.PK_NOR_BANKACCOUNT nologging;
+

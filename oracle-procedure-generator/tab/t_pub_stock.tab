@@ -1,0 +1,132 @@
+create table SETT.T_PUB_STOCK
+(
+  market_no              VARCHAR2(5) not null,
+  stock_code             VARCHAR2(50) not null,
+  stock_type             VARCHAR2(10),
+  internal_code          VARCHAR2(20),
+  frozen_code            VARCHAR2(20),
+  money_type             CHAR(1),
+  stock_name             VARCHAR2(200),
+  spell_code             VARCHAR2(20),
+  relative_code          VARCHAR2(20),
+  stock_status           VARCHAR2(10),
+  store_unit             NUMBER not null,
+  list_date              CHAR(8),
+  delist_flag            CHAR(1),
+  delist_date            CHAR(8),
+  exdividend_flag        CHAR(1),
+  issuer                 VARCHAR2(200),
+  notice_date            CHAR(8),
+  issue_price            NUMBER(19,4),
+  data_source            CHAR(4),
+  list_enddate           CHAR(8),
+  board_no               CHAR(1),
+  ds_date                CHAR(8),
+  stbtrans_type          CHAR(1),
+  stock_kind             CHAR(1),
+  sc_dict_info           VARCHAR2(2000),
+  stock_prop             CHAR(1),
+  n3b_level              CHAR(1),
+  vari_code              VARCHAR2(50),
+  vari_name              VARCHAR2(100),
+  deliv_date             CHAR(8),
+  hands                  NUMBER,
+  stock_type_name        VARCHAR2(50),
+  risk_flag              CHAR(1),
+  no_profit_flag         CHAR(1),
+  weighted_voting_rights CHAR(1),
+  stock_type_exchange    VARCHAR2(3),
+  is_reg_sys             CHAR(1),
+  is_agmt_control        CHAR(1),
+  is_list_ini            CHAR(1),
+  ex_status              VARCHAR2(60)
+)
+nologging;
+comment on table SETT.T_PUB_STOCK
+  is '证券信息表-V8.3.6.0';
+comment on column SETT.T_PUB_STOCK.market_no
+  is '市场代码1301';
+comment on column SETT.T_PUB_STOCK.stock_code
+  is '证券代码';
+comment on column SETT.T_PUB_STOCK.stock_type
+  is '证券类型1206';
+comment on column SETT.T_PUB_STOCK.internal_code
+  is '证券内码';
+comment on column SETT.T_PUB_STOCK.frozen_code
+  is '冻结代码';
+comment on column SETT.T_PUB_STOCK.money_type
+  is '币种1101';
+comment on column SETT.T_PUB_STOCK.stock_name
+  is '证券名称';
+comment on column SETT.T_PUB_STOCK.spell_code
+  is '拼音代码';
+comment on column SETT.T_PUB_STOCK.relative_code
+  is '相关代码';
+comment on column SETT.T_PUB_STOCK.stock_status
+  is '证券状态1265';
+comment on column SETT.T_PUB_STOCK.store_unit
+  is '存放单位';
+comment on column SETT.T_PUB_STOCK.list_date
+  is '上市日期';
+comment on column SETT.T_PUB_STOCK.delist_flag
+  is '退市标志1265（2-退市）';
+comment on column SETT.T_PUB_STOCK.delist_date
+  is '退市日期';
+comment on column SETT.T_PUB_STOCK.exdividend_flag
+  is '除权除息标志';
+comment on column SETT.T_PUB_STOCK.issuer
+  is '发行人';
+comment on column SETT.T_PUB_STOCK.notice_date
+  is '公告日期';
+comment on column SETT.T_PUB_STOCK.issue_price
+  is '发行价格';
+comment on column SETT.T_PUB_STOCK.data_source
+  is '数据来源';
+comment on column SETT.T_PUB_STOCK.list_enddate
+  is '上市初期截止日';
+comment on column SETT.T_PUB_STOCK.board_no
+  is '板块99001';
+comment on column SETT.T_PUB_STOCK.ds_date
+  is '采集日期';
+comment on column SETT.T_PUB_STOCK.stbtrans_type
+  is '转让类型99010‘T’表示协议转让方式；‘M’表示做市转让方式；‘B’表示集合竞价+连续竞价转让方式；‘C’表示集合竞价转让方式；‘O’表示其他类型';
+comment on column SETT.T_PUB_STOCK.stock_kind
+  is '证券大类99009（1-股票，2-债券，3-基金，4-期货，5-期权）';
+comment on column SETT.T_PUB_STOCK.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_PUB_STOCK.stock_prop
+  is '证券属性99008';
+comment on column SETT.T_PUB_STOCK.n3b_level
+  is '三板层级99007';
+comment on column SETT.T_PUB_STOCK.vari_code
+  is '品种代码';
+comment on column SETT.T_PUB_STOCK.vari_name
+  is '品种名称';
+comment on column SETT.T_PUB_STOCK.deliv_date
+  is '交割期';
+comment on column SETT.T_PUB_STOCK.hands
+  is '手';
+comment on column SETT.T_PUB_STOCK.stock_type_name
+  is '证券类型名称';
+comment on column SETT.T_PUB_STOCK.risk_flag
+  is '是否风险警示股票';
+comment on column SETT.T_PUB_STOCK.no_profit_flag
+  is '是否尚未盈利';
+comment on column SETT.T_PUB_STOCK.weighted_voting_rights
+  is '是否具有表决权差异';
+comment on column SETT.T_PUB_STOCK.stock_type_exchange
+  is '交易所证券子类别';
+comment on column SETT.T_PUB_STOCK.is_reg_sys
+  is '是否注册制，1-是  0-否';
+comment on column SETT.T_PUB_STOCK.is_agmt_control
+  is '是否具有协议控制架构，1-是  0-否';
+comment on column SETT.T_PUB_STOCK.is_list_ini
+  is '是否上市初期，1-是  0-否';
+comment on column SETT.T_PUB_STOCK.ex_status
+  is '交易所证券状态2117';
+create index SETT.IDX_T_PUB_STOCK on SETT.T_PUB_STOCK (MARKET_NO, STOCK_CODE, STOCK_TYPE)
+  nologging;
+alter table SETT.T_PUB_STOCK
+  add constraint PK_PUB_STOCK primary key (MARKET_NO, STOCK_CODE, STORE_UNIT);
+alter index SETT.PK_PUB_STOCK nologging;
+

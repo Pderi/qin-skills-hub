@@ -1,0 +1,18 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_CLIENT_RATING
+-- 说明:   客户风险评级结果表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+CLIENT_ID       VARCHAR2(80)                              客户编号
+RISK_RULE_ID    VARCHAR2(80)                              评分规则ID
+RAW_SCORE       NUMBER(18,2)                              原始评分
+RULE_WEIGHT     NUMBER(5,4)                               规则权重(落库小数,如0.15表示15%)
+FINAL_SCORE     NUMBER(18,2)                              加权评分
+RISK_LEVEL      VARCHAR2(10)                              风险等级(A/B/C/D)
+IS_CURRENT      VARCHAR2(1)         DEFAULT '1'           是否当前评级(1=是,0=否)
+HANDLE_STATUS   VARCHAR2(20)        DEFAULT '0'           处理状态
+HANDLE_DATE     DATE                                      处理日期
+HANDLE_REMARK   VARCHAR2(500)                             处理备注

@@ -1,0 +1,121 @@
+create table SETT.T_NOR_STOCKACCOUNT
+(
+  ds_date          CHAR(8) not null,
+  client_id        VARCHAR2(20) not null,
+  branch_no        VARCHAR2(6) not null,
+  fund_account     VARCHAR2(20),
+  stock_account    VARCHAR2(20) not null,
+  acode_account    VARCHAR2(20),
+  market_no        VARCHAR2(5) not null,
+  main_flag        CHAR(1) not null,
+  asset_prop       CHAR(1),
+  account_name     VARCHAR2(100),
+  full_name        VARCHAR2(100),
+  open_date        CHAR(8),
+  close_date       CHAR(8),
+  account_status   CHAR(1),
+  account_prop     CHAR(1),
+  id_type          CHAR(1),
+  id_no            VARCHAR2(50),
+  rights           VARCHAR2(100),
+  restriction      VARCHAR2(100),
+  seat_no          VARCHAR2(8),
+  holder_kind      CHAR(1),
+  holder_level     CHAR(1),
+  report_level     CHAR(1),
+  reg_flag         CHAR(1),
+  bondreg          CHAR(1),
+  data_source      CHAR(4),
+  sc_rights        VARCHAR2(100),
+  sc_restriction   VARCHAR2(100),
+  sc_dict_info     VARCHAR2(2000),
+  op_entrust_way   VARCHAR2(100),
+  csdc_holder_kind VARCHAR2(2),
+  open_type        CHAR(1),
+  unique_id        VARCHAR2(64)
+)
+nologging;
+comment on table SETT.T_NOR_STOCKACCOUNT
+  is '证券账户信息表-V8.1.1.0';
+comment on column SETT.T_NOR_STOCKACCOUNT.ds_date
+  is '采集日期';
+comment on column SETT.T_NOR_STOCKACCOUNT.client_id
+  is '客户号';
+comment on column SETT.T_NOR_STOCKACCOUNT.branch_no
+  is '分支机构';
+comment on column SETT.T_NOR_STOCKACCOUNT.fund_account
+  is '资金账户';
+comment on column SETT.T_NOR_STOCKACCOUNT.stock_account
+  is '证券账户';
+comment on column SETT.T_NOR_STOCKACCOUNT.acode_account
+  is '一码通账户';
+comment on column SETT.T_NOR_STOCKACCOUNT.market_no
+  is '市场代码1301';
+comment on column SETT.T_NOR_STOCKACCOUNT.main_flag
+  is '主账标志';
+comment on column SETT.T_NOR_STOCKACCOUNT.asset_prop
+  is '资产属性3002';
+comment on column SETT.T_NOR_STOCKACCOUNT.account_name
+  is '账户姓名';
+comment on column SETT.T_NOR_STOCKACCOUNT.full_name
+  is '账户全称';
+comment on column SETT.T_NOR_STOCKACCOUNT.open_date
+  is '开户日期';
+comment on column SETT.T_NOR_STOCKACCOUNT.close_date
+  is '销户日期';
+comment on column SETT.T_NOR_STOCKACCOUNT.account_status
+  is '账户状态1000';
+comment on column SETT.T_NOR_STOCKACCOUNT.account_prop
+  is '账户属性1088';
+comment on column SETT.T_NOR_STOCKACCOUNT.id_type
+  is '证件类型1041';
+comment on column SETT.T_NOR_STOCKACCOUNT.id_no
+  is '证件号码';
+comment on column SETT.T_NOR_STOCKACCOUNT.rights
+  is '权限';
+comment on column SETT.T_NOR_STOCKACCOUNT.restriction
+  is '限制';
+comment on column SETT.T_NOR_STOCKACCOUNT.seat_no
+  is '席位号';
+comment on column SETT.T_NOR_STOCKACCOUNT.holder_kind
+  is '账户类别1208';
+comment on column SETT.T_NOR_STOCKACCOUNT.holder_level
+  is '股东级别1209';
+comment on column SETT.T_NOR_STOCKACCOUNT.report_level
+  is '申报级别1207';
+comment on column SETT.T_NOR_STOCKACCOUNT.reg_flag
+  is '是否指定1045';
+comment on column SETT.T_NOR_STOCKACCOUNT.bondreg
+  is '回购登记1045';
+comment on column SETT.T_NOR_STOCKACCOUNT.data_source
+  is '数据来源';
+comment on column SETT.T_NOR_STOCKACCOUNT.sc_rights
+  is '柜台权限';
+comment on column SETT.T_NOR_STOCKACCOUNT.sc_restriction
+  is '柜台限制';
+comment on column SETT.T_NOR_STOCKACCOUNT.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_NOR_STOCKACCOUNT.op_entrust_way
+  is '可操作的委托方式';
+comment on column SETT.T_NOR_STOCKACCOUNT.csdc_holder_kind
+  is '中登账户类别980';
+comment on column SETT.T_NOR_STOCKACCOUNT.open_type
+  is '开户方式';
+comment on column SETT.T_NOR_STOCKACCOUNT.unique_id
+  is '唯一客户编号';
+create index SETT.IDX_NOR_STOCKACCOUNT1 on SETT.T_NOR_STOCKACCOUNT (CLIENT_ID, MARKET_NO, STOCK_ACCOUNT)
+  nologging;
+create index SETT.IDX_NOR_STOCKACCOUNT2 on SETT.T_NOR_STOCKACCOUNT (MARKET_NO, STOCK_ACCOUNT)
+  nologging;
+create bitmap index SETT.IDX_NOR_STOCKACCOUNT3 on SETT.T_NOR_STOCKACCOUNT (DATA_SOURCE)
+  nologging;
+create index SETT.IDX_NOR_STOCKACCOUNT4 on SETT.T_NOR_STOCKACCOUNT (ID_NO, ID_TYPE)
+  nologging;
+create index SETT.IDX_NOR_STOCKACCOUNT5 on SETT.T_NOR_STOCKACCOUNT (ACODE_ACCOUNT)
+  nologging;
+create index SETT.IDX_NOR_STOCKACCOUNT6 on SETT.T_NOR_STOCKACCOUNT (CLIENT_ID)
+  nologging;
+alter table SETT.T_NOR_STOCKACCOUNT
+  add constraint PK_NOR_STOCKACCOUNT primary key (CLIENT_ID, BRANCH_NO, STOCK_ACCOUNT, MARKET_NO, MAIN_FLAG);
+alter index SETT.PK_NOR_STOCKACCOUNT nologging;
+

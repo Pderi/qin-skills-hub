@@ -1,0 +1,40 @@
+create table AMLDATA.T_WHITE_LIST
+(
+  function_id  VARCHAR2(32),
+  white_remark VARCHAR2(50),
+  op_user      VARCHAR2(64),
+  op_time      DATE default sysdate,
+  valid_date   CHAR(8),
+  remark       VARCHAR2(2000),
+  white_type   VARCHAR2(2),
+  status       CHAR(1),
+  process_id   VARCHAR2(13),
+  is_active    CHAR(1),
+  black_id     VARCHAR2(100)
+)
+nologging;
+comment on table AMLDATA.T_WHITE_LIST
+  is '白名单维护';
+comment on column AMLDATA.T_WHITE_LIST.function_id
+  is '功能号';
+comment on column AMLDATA.T_WHITE_LIST.white_remark
+  is '白名单';
+comment on column AMLDATA.T_WHITE_LIST.op_user
+  is '设置人员';
+comment on column AMLDATA.T_WHITE_LIST.op_time
+  is '设置时间';
+comment on column AMLDATA.T_WHITE_LIST.valid_date
+  is '有效日期';
+comment on column AMLDATA.T_WHITE_LIST.remark
+  is '备注';
+comment on column AMLDATA.T_WHITE_LIST.white_type
+  is '白名单类型';
+comment on column AMLDATA.T_WHITE_LIST.status
+  is '状态';
+comment on column AMLDATA.T_WHITE_LIST.process_id
+  is '流程号';
+comment on column AMLDATA.T_WHITE_LIST.is_active
+  is '是否校验';
+comment on column AMLDATA.T_WHITE_LIST.black_id
+  is '黑名单编号';
+

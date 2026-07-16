@@ -1,0 +1,22 @@
+create table SETT.T_PUB_DATE
+(
+  busi_date    CHAR(8),
+  market_no    VARCHAR2(5),
+  trade_flag   CHAR(1),
+  data_source  CHAR(4),
+  sc_dict_info VARCHAR2(2000)
+)
+nologging;
+comment on table SETT.T_PUB_DATE
+  is '日期表-V8.1.0.0';
+comment on column SETT.T_PUB_DATE.busi_date
+  is '业务日期';
+comment on column SETT.T_PUB_DATE.market_no
+  is '市场代码1301';
+comment on column SETT.T_PUB_DATE.trade_flag
+  is '交易标志';
+comment on column SETT.T_PUB_DATE.data_source
+  is '数据来源';
+comment on column SETT.T_PUB_DATE.sc_dict_info
+  is '字典原值';
+

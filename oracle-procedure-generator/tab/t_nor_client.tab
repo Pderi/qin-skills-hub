@@ -1,0 +1,253 @@
+create table SETT.T_NOR_CLIENT
+(
+  client_id             VARCHAR2(20) not null,
+  branch_no             VARCHAR2(6),
+  client_name           VARCHAR2(200),
+  full_name             VARCHAR2(200),
+  organ_flag            CHAR(1),
+  open_date             CHAR(8),
+  close_date            CHAR(8),
+  client_status         CHAR(1),
+  nationality           CHAR(3),
+  gender                CHAR(1),
+  id_type               CHAR(1),
+  id_no                 VARCHAR2(50),
+  id_begindate          CHAR(8),
+  id_enddate            CHAR(8),
+  id_address            VARCHAR2(200),
+  address               VARCHAR2(200),
+  zipcode               VARCHAR2(20),
+  mobile                VARCHAR2(64),
+  home_tel              VARCHAR2(64),
+  office_tel            VARCHAR2(64),
+  email                 VARCHAR2(64),
+  fax                   VARCHAR2(64),
+  degree_code           CHAR(1),
+  profession_code       VARCHAR2(2),
+  income                NUMBER,
+  industry_type         CHAR(2),
+  benefit_person        VARCHAR2(64),
+  asset_level           CHAR(1),
+  bank_flag             CHAR(1),
+  risk_level            NUMBER,
+  data_source           CHAR(4),
+  ds_date               CHAR(8),
+  open_type             CHAR(1),
+  investor_proftype     CHAR(1),
+  investor_grade        CHAR(1),
+  investor_begindate    CHAR(8),
+  investor_enddate      CHAR(8),
+  lowest_flag           CHAR(1),
+  unique_id             VARCHAR2(64),
+  main_flag             CHAR(1) default 1,
+  sec_relation_name     VARCHAR2(100),
+  sec_relation_phone    VARCHAR2(64),
+  control_person        VARCHAR2(100),
+  sc_dict_info          VARCHAR2(2000),
+  legal_code            CHAR(4),
+  warn_prop             VARCHAR2(60),
+  business_control      VARCHAR2(32),
+  org_code              VARCHAR2(50),
+  birthday              CHAR(8),
+  client_type           CHAR(1),
+  corp_begindate        CHAR(8),
+  corp_enddate          CHAR(8),
+  corp_level            VARCHAR2(5),
+  cust_relation         VARCHAR2(10),
+  cust_rela_type        CHAR(1),
+  office_address        VARCHAR2(200),
+  risk_info             VARCHAR2(100),
+  status                CHAR(1),
+  target_eng_name       VARCHAR2(100),
+  target_chn_name       VARCHAR2(100),
+  target_type           CHAR(1),
+  buy_date              CHAR(8),
+  link_name             VARCHAR2(100),
+  link_tel              VARCHAR2(32),
+  is_tax                VARCHAR2(10),
+  company_name          VARCHAR2(64),
+  job_title             CHAR(1),
+  sc_grade_value        CHAR(1),
+  aml_flag              NUMBER default 0,
+  client_name_en        VARCHAR2(200),
+  expected_deal_balance CHAR(1),
+  reg_type              CHAR(1),
+  risk_survey           VARCHAR2(10),
+  criterion             VARCHAR2(16),
+  subject_identity      VARCHAR2(32),
+  cust_cls              CHAR(1),
+  inoutside_identity    CHAR(1),
+  eng_name              VARCHAR2(200),
+  alias_name            VARCHAR2(200)
+)
+nologging;
+comment on table SETT.T_NOR_CLIENT
+  is '客户信息表-V8.2.7.0';
+comment on column SETT.T_NOR_CLIENT.client_id
+  is '客户号';
+comment on column SETT.T_NOR_CLIENT.branch_no
+  is '分支机构';
+comment on column SETT.T_NOR_CLIENT.client_name
+  is '客户姓名';
+comment on column SETT.T_NOR_CLIENT.full_name
+  is '客户全称';
+comment on column SETT.T_NOR_CLIENT.organ_flag
+  is '机构标志 1048';
+comment on column SETT.T_NOR_CLIENT.open_date
+  is '开户日期';
+comment on column SETT.T_NOR_CLIENT.close_date
+  is '销户日期';
+comment on column SETT.T_NOR_CLIENT.client_status
+  is '客户状态';
+comment on column SETT.T_NOR_CLIENT.nationality
+  is '国籍';
+comment on column SETT.T_NOR_CLIENT.gender
+  is '性别';
+comment on column SETT.T_NOR_CLIENT.id_type
+  is '证件类型';
+comment on column SETT.T_NOR_CLIENT.id_no
+  is '证件号码';
+comment on column SETT.T_NOR_CLIENT.id_begindate
+  is '证件有效起始日';
+comment on column SETT.T_NOR_CLIENT.id_enddate
+  is '证件有效截止日';
+comment on column SETT.T_NOR_CLIENT.id_address
+  is '证件地址';
+comment on column SETT.T_NOR_CLIENT.address
+  is '联系地址';
+comment on column SETT.T_NOR_CLIENT.zipcode
+  is '邮编';
+comment on column SETT.T_NOR_CLIENT.mobile
+  is '手机';
+comment on column SETT.T_NOR_CLIENT.home_tel
+  is '家庭电话';
+comment on column SETT.T_NOR_CLIENT.office_tel
+  is '办公电话';
+comment on column SETT.T_NOR_CLIENT.email
+  is '电子邮箱';
+comment on column SETT.T_NOR_CLIENT.fax
+  is '传真';
+comment on column SETT.T_NOR_CLIENT.degree_code
+  is '学历代码';
+comment on column SETT.T_NOR_CLIENT.profession_code
+  is '职业代码 1047';
+comment on column SETT.T_NOR_CLIENT.income
+  is '年收入';
+comment on column SETT.T_NOR_CLIENT.industry_type
+  is '行业类型';
+comment on column SETT.T_NOR_CLIENT.benefit_person
+  is '受益人';
+comment on column SETT.T_NOR_CLIENT.asset_level
+  is '资产等级';
+comment on column SETT.T_NOR_CLIENT.bank_flag
+  is '客户开通三方存管一对多服务:1是0否';
+comment on column SETT.T_NOR_CLIENT.risk_level
+  is '柜台风险等级';
+comment on column SETT.T_NOR_CLIENT.data_source
+  is '数据来源';
+comment on column SETT.T_NOR_CLIENT.ds_date
+  is '采集日期';
+comment on column SETT.T_NOR_CLIENT.open_type
+  is '开户类型';
+comment on column SETT.T_NOR_CLIENT.investor_proftype
+  is '投资者分类0-普通投资者1-专业投资者';
+comment on column SETT.T_NOR_CLIENT.investor_grade
+  is '投资者等级0普通1-专业I，2-专业II，3，专业III';
+comment on column SETT.T_NOR_CLIENT.investor_begindate
+  is '投资者专业有效起始日';
+comment on column SETT.T_NOR_CLIENT.investor_enddate
+  is '投资者专业有效截止日';
+comment on column SETT.T_NOR_CLIENT.lowest_flag
+  is '最低风险承受能力标志1是0否';
+comment on column SETT.T_NOR_CLIENT.unique_id
+  is '唯一客户编号';
+comment on column SETT.T_NOR_CLIENT.main_flag
+  is '主账户标志';
+comment on column SETT.T_NOR_CLIENT.sec_relation_name
+  is '第二联系人姓名';
+comment on column SETT.T_NOR_CLIENT.sec_relation_phone
+  is '第二联系人联系电话';
+comment on column SETT.T_NOR_CLIENT.control_person
+  is '操作控制人';
+comment on column SETT.T_NOR_CLIENT.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_NOR_CLIENT.legal_code
+  is '法人机构编码';
+comment on column SETT.T_NOR_CLIENT.warn_prop
+  is '警示属性';
+comment on column SETT.T_NOR_CLIENT.business_control
+  is '限制';
+comment on column SETT.T_NOR_CLIENT.org_code
+  is '中信建投个性化-组代证';
+comment on column SETT.T_NOR_CLIENT.birthday
+  is '出生年月';
+comment on column SETT.T_NOR_CLIENT.client_type
+  is '客户类型';
+comment on column SETT.T_NOR_CLIENT.corp_begindate
+  is '风险测评日';
+comment on column SETT.T_NOR_CLIENT.corp_enddate
+  is '风险到期日';
+comment on column SETT.T_NOR_CLIENT.corp_level
+  is '客户风险等级';
+comment on column SETT.T_NOR_CLIENT.office_address
+  is '工作单位地址';
+comment on column SETT.T_NOR_CLIENT.risk_info
+  is '风险要素信息';
+comment on column SETT.T_NOR_CLIENT.status
+  is '状态';
+comment on column SETT.T_NOR_CLIENT.target_eng_name
+  is '标的英文名称';
+comment on column SETT.T_NOR_CLIENT.target_chn_name
+  is '标的中文名称';
+comment on column SETT.T_NOR_CLIENT.target_type
+  is '标的类型1206';
+comment on column SETT.T_NOR_CLIENT.buy_date
+  is '建立业务日期-金汇个性化';
+comment on column SETT.T_NOR_CLIENT.link_name
+  is '联系人';
+comment on column SETT.T_NOR_CLIENT.link_tel
+  is '联系人电话';
+comment on column SETT.T_NOR_CLIENT.is_tax
+  is '是否涉税';
+comment on column SETT.T_NOR_CLIENT.company_name
+  is '工作单位';
+comment on column SETT.T_NOR_CLIENT.job_title
+  is '客户职务';
+comment on column SETT.T_NOR_CLIENT.sc_grade_value
+  is '柜台反洗钱风险等级';
+comment on column SETT.T_NOR_CLIENT.aml_flag
+  is '反洗钱计算标识6000';
+comment on column SETT.T_NOR_CLIENT.client_name_en
+  is '客户英文名称';
+comment on column SETT.T_NOR_CLIENT.expected_deal_balance
+  is '客户预期每月交易量(香港专用)3023';
+comment on column SETT.T_NOR_CLIENT.reg_type
+  is '企业结构类型(香港专用)3024';
+comment on column SETT.T_NOR_CLIENT.risk_survey
+  is '风险评测（华融个性化）';
+comment on column SETT.T_NOR_CLIENT.criterion
+  is '规范标志（华融个性化）99034';
+comment on column SETT.T_NOR_CLIENT.subject_identity
+  is '主体身份（国信）';
+comment on column SETT.T_NOR_CLIENT.cust_cls
+  is '客户类别（国信）';
+comment on column SETT.T_NOR_CLIENT.inoutside_identity
+  is '境内境外标志（国信）0-境内，1-境外';
+comment on column SETT.T_NOR_CLIENT.eng_name
+  is '英文名称（瑞信方正）';
+comment on column SETT.T_NOR_CLIENT.alias_name
+  is '别名（瑞信方正）';
+create index SETT.IDX_NOR_CLIENT on SETT.T_NOR_CLIENT (CLIENT_STATUS)
+  nologging;
+create index SETT.IDX_NOR_CLIENT_01 on SETT.T_NOR_CLIENT (CLIENT_ID, LENGTH(TRIM(ID_NO)))
+  nologging;
+create index SETT.IDX_NOR_CLIENT_03 on SETT.T_NOR_CLIENT (BRANCH_NO, ADDRESS, AML_FLAG)
+  nologging;
+create index SETT.IDX_NOR_CLIENT_ID_02 on SETT.T_NOR_CLIENT (CLIENT_NAME, ID_TYPE, ID_NO)
+  nologging;
+create index SETT.I_NOR_CLIENT on SETT.T_NOR_CLIENT (UNIQUE_ID)
+  nologging;
+alter table SETT.T_NOR_CLIENT
+  add constraint PK_NOR_CLIENT_ID primary key (CLIENT_ID);
+alter index SETT.IDX_NOR_CLIENT_01 nologging;
+

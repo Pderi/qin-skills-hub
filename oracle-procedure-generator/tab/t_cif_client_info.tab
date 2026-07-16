@@ -1,0 +1,152 @@
+create table SETT.T_CIF_CLIENT_INFO
+(
+  unique_id         VARCHAR2(64) not null,
+  branch_no         VARCHAR2(6),
+  client_name       VARCHAR2(200),
+  full_name         VARCHAR2(200),
+  organ_flag        CHAR(1),
+  open_date         CHAR(8),
+  close_date        CHAR(8),
+  client_status     CHAR(1),
+  nationality       CHAR(3),
+  gender            CHAR(1),
+  id_type           CHAR(1),
+  id_no             VARCHAR2(50),
+  id_begindate      CHAR(8),
+  id_enddate        CHAR(8),
+  id_address        VARCHAR2(200),
+  address           VARCHAR2(200),
+  zipcode           VARCHAR2(20),
+  mobile            VARCHAR2(64),
+  home_tel          VARCHAR2(64),
+  office_tel        VARCHAR2(64),
+  email             VARCHAR2(64),
+  fax               VARCHAR2(64),
+  degree_code       CHAR(1),
+  profession_code   VARCHAR2(2),
+  income            NUMBER,
+  industry_type     CHAR(2),
+  benefit_person    VARCHAR2(64),
+  asset_level       CHAR(1),
+  bank_flag         CHAR(1),
+  risk_level        NUMBER,
+  data_source       CHAR(4),
+  ds_date           CHAR(8),
+  open_type         CHAR(1),
+  sc_dict_info      VARCHAR2(2000),
+  birthday          CHAR(8),
+  link_name         VARCHAR2(100),
+  link_tel          VARCHAR2(32),
+  is_tax            VARCHAR2(10),
+  company_name      VARCHAR2(64),
+  job_title         CHAR(1),
+  client_type       CHAR(1),
+  aml_flag          NUMBER default 0,
+  holding_type      VARCHAR2(400),
+  broker_flag       CHAR(1),
+  eng_name          VARCHAR2(200),
+  alias_name        VARCHAR2(200),
+  fundsource_types  VARCHAR2(200),
+  profession_remark VARCHAR2(2000)
+)
+nologging;
+comment on table SETT.T_CIF_CLIENT_INFO
+  is '客户信息盘后表-V8.2.7.0';
+comment on column SETT.T_CIF_CLIENT_INFO.unique_id
+  is '唯一客户编码';
+comment on column SETT.T_CIF_CLIENT_INFO.branch_no
+  is '分支机构';
+comment on column SETT.T_CIF_CLIENT_INFO.client_name
+  is '客户姓名';
+comment on column SETT.T_CIF_CLIENT_INFO.full_name
+  is '客户全称';
+comment on column SETT.T_CIF_CLIENT_INFO.organ_flag
+  is '机构标志';
+comment on column SETT.T_CIF_CLIENT_INFO.open_date
+  is '开户日期';
+comment on column SETT.T_CIF_CLIENT_INFO.close_date
+  is '销户日期';
+comment on column SETT.T_CIF_CLIENT_INFO.client_status
+  is '客户状态';
+comment on column SETT.T_CIF_CLIENT_INFO.nationality
+  is '国籍';
+comment on column SETT.T_CIF_CLIENT_INFO.gender
+  is '性别';
+comment on column SETT.T_CIF_CLIENT_INFO.id_type
+  is '证件类型';
+comment on column SETT.T_CIF_CLIENT_INFO.id_no
+  is '证件号码';
+comment on column SETT.T_CIF_CLIENT_INFO.id_begindate
+  is '证件有效起始日';
+comment on column SETT.T_CIF_CLIENT_INFO.id_enddate
+  is '证件有效截止日';
+comment on column SETT.T_CIF_CLIENT_INFO.id_address
+  is '证件地址';
+comment on column SETT.T_CIF_CLIENT_INFO.address
+  is '联系地址';
+comment on column SETT.T_CIF_CLIENT_INFO.zipcode
+  is '邮编';
+comment on column SETT.T_CIF_CLIENT_INFO.mobile
+  is '手机';
+comment on column SETT.T_CIF_CLIENT_INFO.home_tel
+  is '家庭电话';
+comment on column SETT.T_CIF_CLIENT_INFO.office_tel
+  is '办公电话';
+comment on column SETT.T_CIF_CLIENT_INFO.email
+  is '电子邮箱';
+comment on column SETT.T_CIF_CLIENT_INFO.fax
+  is '传真';
+comment on column SETT.T_CIF_CLIENT_INFO.degree_code
+  is '学历代码';
+comment on column SETT.T_CIF_CLIENT_INFO.profession_code
+  is '职业代码';
+comment on column SETT.T_CIF_CLIENT_INFO.income
+  is '年收入';
+comment on column SETT.T_CIF_CLIENT_INFO.industry_type
+  is '行业类型';
+comment on column SETT.T_CIF_CLIENT_INFO.benefit_person
+  is '受益人';
+comment on column SETT.T_CIF_CLIENT_INFO.asset_level
+  is '资产等级';
+comment on column SETT.T_CIF_CLIENT_INFO.bank_flag
+  is '客户开通三方存管一对多服务:1是0否';
+comment on column SETT.T_CIF_CLIENT_INFO.risk_level
+  is '柜台风险等级';
+comment on column SETT.T_CIF_CLIENT_INFO.data_source
+  is '数据来源';
+comment on column SETT.T_CIF_CLIENT_INFO.ds_date
+  is '采集日期';
+comment on column SETT.T_CIF_CLIENT_INFO.open_type
+  is '开户类型';
+comment on column SETT.T_CIF_CLIENT_INFO.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_CIF_CLIENT_INFO.birthday
+  is '生日';
+comment on column SETT.T_CIF_CLIENT_INFO.link_name
+  is '联系人';
+comment on column SETT.T_CIF_CLIENT_INFO.link_tel
+  is '联系人电话';
+comment on column SETT.T_CIF_CLIENT_INFO.is_tax
+  is '是否涉税';
+comment on column SETT.T_CIF_CLIENT_INFO.company_name
+  is '工作单位';
+comment on column SETT.T_CIF_CLIENT_INFO.job_title
+  is '客户职务';
+comment on column SETT.T_CIF_CLIENT_INFO.client_type
+  is '客户类型 0 一人一户 ,1 一人多户';
+comment on column SETT.T_CIF_CLIENT_INFO.aml_flag
+  is '反洗钱计算标识6000';
+comment on column SETT.T_CIF_CLIENT_INFO.holding_type
+  is '持有类型';
+comment on column SETT.T_CIF_CLIENT_INFO.broker_flag
+  is '经纪标志';
+comment on column SETT.T_CIF_CLIENT_INFO.eng_name
+  is '英文名称（瑞信方正）';
+comment on column SETT.T_CIF_CLIENT_INFO.alias_name
+  is '别名（瑞信方正）';
+create index SETT.IDX_NOR_CLIENT_INFO_01 on SETT.T_CIF_CLIENT_INFO (ID_NO)
+  nologging;
+alter table SETT.T_CIF_CLIENT_INFO
+  add constraint PK_CIF_CLIENT_INFO primary key (UNIQUE_ID);
+alter index SETT.PK_CIF_CLIENT_INFO nologging;
+

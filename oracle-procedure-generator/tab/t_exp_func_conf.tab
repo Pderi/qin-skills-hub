@@ -1,0 +1,70 @@
+create table AMLCONFIG.T_EXP_FUNC_CONF
+(
+  function_id         VARCHAR2(32) not null,
+  result_table        VARCHAR2(100),
+  detail_table        VARCHAR2(100),
+  if_report           CHAR(1),
+  function_type       CHAR(1),
+  character           CHAR(4),
+  pk_id               VARCHAR2(32) default sys_guid() not null,
+  function_name       VARCHAR2(200),
+  sys_type            CHAR(1),
+  risk_calculate_flag CHAR(1) default '1',
+  character_v2        VARCHAR2(32),
+  if_important        CHAR(1) default '0',
+  if_relevance        CHAR(1) default '0',
+  index_type          CHAR(1),
+  exemption_days      NUMBER,
+  risk_type           CHAR(1) default '0',
+  crime_type          VARCHAR2(32),
+  process_flag        VARCHAR2(1),
+  if_mulclient        CHAR(1) default '0',
+  if_trade            CHAR(1) default '0',
+  if_cancel           CHAR(1) default '0'
+)
+nologging;
+comment on table AMLCONFIG.T_EXP_FUNC_CONF
+  is '反洗钱可疑模型配置信息-AML-V10.0.0';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.function_id
+  is '功能号';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.result_table
+  is '功能结果汇总表';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.detail_table
+  is '功能结果明细表 无明细表填写amldata.t_rst_mntxxxxx_d_deliver';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_report
+  is '是否上报：0-不上报1-上报';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.function_type
+  is '功能类型：0-大额1- 可疑2-通用可疑3- 其他';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.character
+  is '一代接口-可疑特征码（已废弃）';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.pk_id
+  is '主键';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.function_name
+  is '功能名称';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.sys_type
+  is '''0''：证券  ''1''：期货 ';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.risk_calculate_flag
+  is '是否参与风险等级计算 1-参与0-不参与  ';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.character_v2
+  is '二代接口-可疑特征码';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_important
+  is '是否重要：0-不重要 1-重要';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_relevance
+  is '是否关联户 0-否 1-是';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.index_type
+  is '东方证券个性化 指标类型 0-唯一性  1-综合性（1类） 2-综合性（2类） 3-综合性（3类）';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.exemption_days
+  is '模型豁免天数（交易日）';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.risk_type
+  is '该指标是否与高风险客户组合监控 0-否 1-是';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.crime_type
+  is '涉罪类型';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.process_flag
+  is '是否显示--甬兴证券';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_mulclient
+  is '是否多主体指标：0：否  1：是';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_trade
+  is '是否取一户通下所有正常客户（未发生交易客户）（0不取，1取）';
+comment on column AMLCONFIG.T_EXP_FUNC_CONF.if_cancel
+  is '是否取销户客户号（0不取，1取）';
+

@@ -1,0 +1,25 @@
+create table SETT.T_PUB_SUBENTRY
+(
+  dict_entry    NUMBER not null,
+  subentry      VARCHAR2(10) not null,
+  subentry_name VARCHAR2(50),
+  data_source   CHAR(4),
+  sc_dict_info  VARCHAR2(2000)
+)
+nologging;
+comment on table SETT.T_PUB_SUBENTRY
+  is '字典子项表-V8.0.0.0';
+comment on column SETT.T_PUB_SUBENTRY.dict_entry
+  is '字典条目';
+comment on column SETT.T_PUB_SUBENTRY.subentry
+  is '字典子项';
+comment on column SETT.T_PUB_SUBENTRY.subentry_name
+  is '子项名称';
+comment on column SETT.T_PUB_SUBENTRY.data_source
+  is '数据来源';
+comment on column SETT.T_PUB_SUBENTRY.sc_dict_info
+  is '字典原值';
+alter table SETT.T_PUB_SUBENTRY
+  add constraint PK_PUB_SUBENTRY primary key (DICT_ENTRY, SUBENTRY);
+alter index SETT.PK_PUB_SUBENTRY nologging;
+

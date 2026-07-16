@@ -1,0 +1,461 @@
+create table HIST.T_DELIVER
+(
+  busi_date       CHAR(8) not null,
+  occur_time      CHAR(8),
+  serial_no       NUMBER not null,
+  client_id       VARCHAR2(20),
+  branch_no       VARCHAR2(6) not null,
+  fund_account    VARCHAR2(20),
+  money_type      CHAR(1),
+  stock_account   VARCHAR2(20) not null,
+  report_account  VARCHAR2(20),
+  market_no       VARCHAR2(5) not null,
+  stock_code      VARCHAR2(20) not null,
+  deal_amount     NUMBER(23,4),
+  post_amount     NUMBER(23,4),
+  deal_price      NUMBER(23,4),
+  deal_balance    NUMBER(23,4),
+  clear_balance   NUMBER(23,4),
+  post_balance    NUMBER(23,4),
+  std_commission  NUMBER(23,4),
+  commission      NUMBER(23,4),
+  stamp_tax       NUMBER(23,4),
+  transfer_fee    NUMBER(23,4),
+  other_fee0      NUMBER(23,4),
+  other_fee1      NUMBER(23,4),
+  other_fee2      NUMBER(23,4),
+  busi_flag       VARCHAR2(10),
+  busi_status     CHAR(1),
+  entrust_bs      CHAR(1),
+  entrust_way     VARCHAR2(2),
+  entrust_date    CHAR(8),
+  seat_no         VARCHAR2(6),
+  entrust_no      VARCHAR2(50),
+  report_no       VARCHAR2(30),
+  deal_no         VARCHAR2(30),
+  deal_times      NUMBER,
+  deal_type       CHAR(1),
+  operator_no     VARCHAR2(20),
+  back_date       CHAR(8),
+  remark          VARCHAR2(1000),
+  sc_busi_flag    VARCHAR2(10),
+  data_source     CHAR(4),
+  busi_type       CHAR(1),
+  sub_busi_type   VARCHAR2(3),
+  ds_date         CHAR(8),
+  unique_id       VARCHAR2(64),
+  entrust_station VARCHAR2(1000),
+  bank_no         VARCHAR2(6),
+  sc_dict_info    VARCHAR2(2000),
+  ip_address      VARCHAR2(46),
+  mac_address     VARCHAR2(20),
+  imei            VARCHAR2(32),
+  uuid            VARCHAR2(50),
+  same_no         VARCHAR2(50),
+  ip              VARCHAR2(46),
+  mac             VARCHAR2(50),
+  mobile          VARCHAR2(20),
+  hd_serial_no    VARCHAR2(30),
+  mobile_uuid     VARCHAR2(50),
+  mobile_imei     VARCHAR2(50),
+  mobile_imsi     VARCHAR2(50),
+  entrust_time    VARCHAR2(9),
+  net_commission  NUMBER(23,4),
+  rmpn            VARCHAR2(32),
+  idfv            VARCHAR2(50),
+  imsi            VARCHAR2(50),
+  entrust_prop    VARCHAR2(3),
+  umpn            VARCHAR2(32),
+  terminal_type   VARCHAR2(20),
+  hd              VARCHAR2(50)
+)
+partition by range (BUSI_DATE)
+(
+  partition DELIVER201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition DELIVER201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition DELIVER201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition DELIVER201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition DELIVER201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition DELIVER201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition DELIVER201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition DELIVER201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition DELIVER201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition DELIVER201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition DELIVER201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition DELIVER201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition DELIVER201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition DELIVER201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition DELIVER201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition DELIVER201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition DELIVER201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition DELIVER201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition DELIVER201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition DELIVER201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition DELIVER201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition DELIVER201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition DELIVER201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition DELIVER201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition DELIVER201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition DELIVER201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition DELIVER201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition DELIVER201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition DELIVER201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition DELIVER201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition DELIVER201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition DELIVER201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition DELIVER201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition DELIVER201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition DELIVER201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition DELIVER201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition DELIVER201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition DELIVER201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition DELIVER201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition DELIVER201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition DELIVER201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition DELIVER201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition DELIVER201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition DELIVER201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition DELIVER201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition DELIVER201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition DELIVER201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition DELIVER201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition DELIVER201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition DELIVER201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition DELIVER201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition DELIVER201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition DELIVER201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition DELIVER201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition DELIVER201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition DELIVER201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition DELIVER201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition DELIVER201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition DELIVER201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition DELIVER201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition DELIVER202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition DELIVER202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition DELIVER202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition DELIVER202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition DELIVER202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition DELIVER202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition DELIVER202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition DELIVER202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition DELIVER202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition DELIVER202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition DELIVER202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition DELIVER202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition DELIVER202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition DELIVER202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition DELIVER202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition DELIVER202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition DELIVER202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition DELIVER202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition DELIVER202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition DELIVER202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition DELIVER202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition DELIVER202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition DELIVER202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition DELIVER202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition DELIVER202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition DELIVER202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition DELIVER202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition DELIVER202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition DELIVER202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition DELIVER202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition DELIVER202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition DELIVER202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition DELIVER202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition DELIVER202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition DELIVER202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition DELIVER202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition DELIVER202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition DELIVER202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition DELIVER202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition DELIVER202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition DELIVER202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition DELIVER202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition DELIVER202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition DELIVER202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition DELIVER202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition DELIVER202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition DELIVER202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition DELIVER202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition DELIVER202401 values less than ('20240200')
+    tablespace TS_HIST_2024,
+  partition DELIVER202402 values less than ('20240300')
+    tablespace TS_HIST_2024,
+  partition DELIVER202403 values less than ('20240400')
+    tablespace TS_HIST_2024,
+  partition DELIVER202404 values less than ('20240500')
+    tablespace TS_HIST_2024,
+  partition DELIVER202405 values less than ('20240600')
+    tablespace TS_HIST_2024,
+  partition DELIVER202406 values less than ('20240700')
+    tablespace TS_HIST_2024,
+  partition DELIVER202407 values less than ('20240800')
+    tablespace TS_HIST_2024,
+  partition DELIVER202408 values less than ('20240900')
+    tablespace TS_HIST_2024,
+  partition DELIVER202409 values less than ('20241000')
+    tablespace TS_HIST_2024,
+  partition DELIVER202410 values less than ('20241100')
+    tablespace TS_HIST_2024,
+  partition DELIVER202411 values less than ('20241200')
+    tablespace TS_HIST_2024,
+  partition DELIVER202412 values less than ('20241300')
+    tablespace TS_HIST_2024,
+  partition DELIVERMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_DELIVER
+  is '交割历史表-V8.3.2.0';
+comment on column HIST.T_DELIVER.busi_date
+  is '业务日期';
+comment on column HIST.T_DELIVER.occur_time
+  is '发生时间';
+comment on column HIST.T_DELIVER.serial_no
+  is '流水号';
+comment on column HIST.T_DELIVER.client_id
+  is '客户号';
+comment on column HIST.T_DELIVER.branch_no
+  is '分支机构';
+comment on column HIST.T_DELIVER.fund_account
+  is '资金账户';
+comment on column HIST.T_DELIVER.money_type
+  is '币种1101';
+comment on column HIST.T_DELIVER.stock_account
+  is '证券账户';
+comment on column HIST.T_DELIVER.report_account
+  is '申报账户';
+comment on column HIST.T_DELIVER.market_no
+  is '市场代码';
+comment on column HIST.T_DELIVER.stock_code
+  is '证券代码';
+comment on column HIST.T_DELIVER.deal_amount
+  is '成交数量';
+comment on column HIST.T_DELIVER.post_amount
+  is '发生后证券数量';
+comment on column HIST.T_DELIVER.deal_price
+  is '成交价格';
+comment on column HIST.T_DELIVER.deal_balance
+  is '成交金额';
+comment on column HIST.T_DELIVER.clear_balance
+  is '清算金额';
+comment on column HIST.T_DELIVER.post_balance
+  is '发生后资金余额';
+comment on column HIST.T_DELIVER.std_commission
+  is '标准佣金';
+comment on column HIST.T_DELIVER.commission
+  is '佣金';
+comment on column HIST.T_DELIVER.stamp_tax
+  is '印花税';
+comment on column HIST.T_DELIVER.transfer_fee
+  is '过户费';
+comment on column HIST.T_DELIVER.other_fee0
+  is '其他费用0';
+comment on column HIST.T_DELIVER.other_fee1
+  is '其他费用1';
+comment on column HIST.T_DELIVER.other_fee2
+  is '其他费用2';
+comment on column HIST.T_DELIVER.busi_flag
+  is '业务标志';
+comment on column HIST.T_DELIVER.busi_status
+  is '业务状态';
+comment on column HIST.T_DELIVER.entrust_bs
+  is '买卖方向';
+comment on column HIST.T_DELIVER.entrust_way
+  is '委托方式';
+comment on column HIST.T_DELIVER.entrust_date
+  is '委托日期';
+comment on column HIST.T_DELIVER.seat_no
+  is '席位号';
+comment on column HIST.T_DELIVER.entrust_no
+  is '委托编号';
+comment on column HIST.T_DELIVER.report_no
+  is '申报编号';
+comment on column HIST.T_DELIVER.deal_no
+  is '成交编号';
+comment on column HIST.T_DELIVER.deal_times
+  is '分笔成交笔数';
+comment on column HIST.T_DELIVER.deal_type
+  is '成交类型1212';
+comment on column HIST.T_DELIVER.operator_no
+  is '操作员';
+comment on column HIST.T_DELIVER.back_date
+  is '购回日期';
+comment on column HIST.T_DELIVER.remark
+  is '备注';
+comment on column HIST.T_DELIVER.sc_busi_flag
+  is '柜台摘要代码';
+comment on column HIST.T_DELIVER.data_source
+  is '数据来源';
+comment on column HIST.T_DELIVER.busi_type
+  is '业务类型';
+comment on column HIST.T_DELIVER.sub_busi_type
+  is '业务类型子项';
+comment on column HIST.T_DELIVER.ds_date
+  is '采集日期';
+comment on column HIST.T_DELIVER.unique_id
+  is '唯一客户编号';
+comment on column HIST.T_DELIVER.entrust_station
+  is '委托站点';
+comment on column HIST.T_DELIVER.bank_no
+  is '存管银行代码';
+comment on column HIST.T_DELIVER.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_DELIVER.ip_address
+  is 'IP地址';
+comment on column HIST.T_DELIVER.mac_address
+  is 'MAC地址';
+comment on column HIST.T_DELIVER.imei
+  is '国际移动设备识别码';
+comment on column HIST.T_DELIVER.uuid
+  is '通用唯一识别码';
+comment on column HIST.T_DELIVER.same_no
+  is '委托撤单相同代码';
+comment on column HIST.T_DELIVER.ip
+  is '委托下单IP';
+comment on column HIST.T_DELIVER.mac
+  is '委托下单地址';
+comment on column HIST.T_DELIVER.mobile
+  is '手机号';
+comment on column HIST.T_DELIVER.hd_serial_no
+  is '硬盘序列号';
+comment on column HIST.T_DELIVER.mobile_uuid
+  is '移动端UUID';
+comment on column HIST.T_DELIVER.mobile_imei
+  is '移动端IMEI';
+comment on column HIST.T_DELIVER.mobile_imsi
+  is '移动端IMSI';
+comment on column HIST.T_DELIVER.entrust_time
+  is '委托时间';
+comment on column HIST.T_DELIVER.net_commission
+  is '净佣金';
+comment on column HIST.T_DELIVER.rmpn
+  is 'RMPN注册手机号';
+comment on column HIST.T_DELIVER.idfv
+  is 'IDFV';
+comment on column HIST.T_DELIVER.imsi
+  is '国际移动用户识别码';
+comment on column HIST.T_DELIVER.entrust_prop
+  is '委托属性1200';
+comment on column HIST.T_DELIVER.umpn
+  is '实际使用手机号码';
+comment on column HIST.T_DELIVER.hd
+  is '东方个性化';
+create index HIST.IDX_DELIVER_01 on HIST.T_DELIVER (MARKET_NO, STOCK_CODE);
+create index HIST.IDX_DELIVER_02 on HIST.T_DELIVER (DS_DATE)
+  nologging;
+create index HIST.IDX_HIS_DELIVER on HIST.T_DELIVER (BUSI_DATE, UNIQUE_ID);
+create index HIST.I_DELIVER_H on HIST.T_DELIVER (UNIQUE_ID);
+alter table HIST.T_DELIVER
+  add constraint PK_HIST_DELIVER primary key (BUSI_DATE, SERIAL_NO, BRANCH_NO, STOCK_ACCOUNT, MARKET_NO, STOCK_CODE);
+alter index HIST.PK_HIST_DELIVER nologging;
+

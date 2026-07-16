@@ -1,0 +1,308 @@
+create table HIST.T_NOR_FUND
+(
+  busi_date        CHAR(8) not null,
+  client_id        VARCHAR2(20) not null,
+  branch_no        VARCHAR2(6) not null,
+  fund_account     VARCHAR2(20) not null,
+  money_type       CHAR(1) not null,
+  begin_balance    NUMBER(23,4),
+  current_balance  NUMBER(23,4),
+  enable_balance   NUMBER(23,4),
+  frozen_balance   NUMBER(23,4),
+  integral_balance NUMBER(23,4),
+  fine_integral    NUMBER(23,4),
+  data_source      CHAR(4),
+  ds_date          CHAR(8),
+  unique_id        VARCHAR2(64),
+  busi_type        CHAR(1),
+  sub_busi_type    CHAR(3),
+  sc_dict_info     VARCHAR2(2000),
+  margin           NUMBER(23,4),
+  n_bk_1           NUMBER(23,4),
+  n_bk_2           NUMBER(23,4),
+  n_bk_3           NUMBER(23,4),
+  n_bk_4           NUMBER(23,4),
+  c_bk_1           VARCHAR2(20),
+  c_bk_2           VARCHAR2(200),
+  exch_margin      NUMBER(23,4),
+  cash_balance     NUMBER(23,4),
+  cheque_balance   NUMBER(23,4)
+)
+partition by range (BUSI_DATE)
+(
+  partition NOR_FUND201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition NOR_FUND201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition NOR_FUND201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition NOR_FUND201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition NOR_FUND201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition NOR_FUND202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition NOR_FUND202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition NOR_FUND202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition NOR_FUND202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition NOR_FUND202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_NOR_FUND
+  is '资金余额历史表-V8.3.7.0';
+comment on column HIST.T_NOR_FUND.busi_date
+  is '业务日期';
+comment on column HIST.T_NOR_FUND.client_id
+  is '客户号';
+comment on column HIST.T_NOR_FUND.branch_no
+  is '营业部';
+comment on column HIST.T_NOR_FUND.fund_account
+  is '资金账户';
+comment on column HIST.T_NOR_FUND.money_type
+  is '币种1101';
+comment on column HIST.T_NOR_FUND.begin_balance
+  is '期初余额';
+comment on column HIST.T_NOR_FUND.current_balance
+  is '当前余额';
+comment on column HIST.T_NOR_FUND.enable_balance
+  is '可用余额';
+comment on column HIST.T_NOR_FUND.frozen_balance
+  is '冻结余额';
+comment on column HIST.T_NOR_FUND.integral_balance
+  is '利息积数';
+comment on column HIST.T_NOR_FUND.fine_integral
+  is '罚息积数';
+comment on column HIST.T_NOR_FUND.data_source
+  is '数据来源';
+comment on column HIST.T_NOR_FUND.ds_date
+  is '采集日期';
+comment on column HIST.T_NOR_FUND.unique_id
+  is '唯一客户编号';
+comment on column HIST.T_NOR_FUND.busi_type
+  is '业务类型';
+comment on column HIST.T_NOR_FUND.sub_busi_type
+  is '业务类型子项';
+comment on column HIST.T_NOR_FUND.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_NOR_FUND.margin
+  is '维持保证金';
+comment on column HIST.T_NOR_FUND.n_bk_1
+  is '备用数字字段1';
+comment on column HIST.T_NOR_FUND.n_bk_2
+  is '备用数字字段2';
+comment on column HIST.T_NOR_FUND.n_bk_3
+  is '备用数字字段3';
+comment on column HIST.T_NOR_FUND.n_bk_4
+  is '备用数字字段4';
+comment on column HIST.T_NOR_FUND.c_bk_1
+  is '备用字符字段1';
+comment on column HIST.T_NOR_FUND.c_bk_2
+  is '备用字符字段2';
+comment on column HIST.T_NOR_FUND.exch_margin
+  is '交易所保证金';
+comment on column HIST.T_NOR_FUND.cash_balance
+  is '现金余额';
+comment on column HIST.T_NOR_FUND.cheque_balance
+  is '支票余额';
+

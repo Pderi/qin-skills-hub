@@ -1,0 +1,215 @@
+create table SETT.T_CIF_ORGAN_INFO
+(
+  ds_date                  CHAR(8) not null,
+  unique_id                VARCHAR2(64) not null,
+  branch_no                VARCHAR2(6),
+  organ_code               VARCHAR2(40),
+  organ_code_begindate     CHAR(8),
+  organ_code_enddate       CHAR(8),
+  register_fund            NUMBER,
+  register_money_type      CHAR(1),
+  instrepr_name            VARCHAR2(100),
+  instrepr_id_type         CHAR(1),
+  instrepr_id_no           VARCHAR2(50),
+  instrepr_id_begindate    CHAR(8),
+  instrepr_id_enddate      CHAR(8),
+  instrepr_tel             VARCHAR2(32),
+  control_name             VARCHAR2(500),
+  control_id_type          CHAR(1),
+  control_id_no            VARCHAR2(50),
+  control_id_begindate     CHAR(8),
+  control_id_enddate       CHAR(8),
+  tax_reg_code             VARCHAR2(60),
+  busi_scope               VARCHAR2(2000),
+  expire_date              CHAR(8),
+  entriprise_type          CHAR(1),
+  industry_type            VARCHAR2(3),
+  data_source              CHAR(4),
+  state_owned_prop         CHAR(1),
+  market_prop              CHAR(1),
+  register_fund_prop       CHAR(1),
+  sc_dict_info             VARCHAR2(2000),
+  link_name                VARCHAR2(100),
+  link_tel                 VARCHAR2(32),
+  is_tax                   VARCHAR2(10),
+  agent_name               VARCHAR2(100),
+  agent_tel                VARCHAR2(32),
+  contract_name            VARCHAR2(100),
+  contract_tel             VARCHAR2(32),
+  organ_type               VARCHAR2(10),
+  relation_id_kind         CHAR(1),
+  relation_id_no           VARCHAR2(50),
+  relation_id_begindate    CHAR(8),
+  relation_id_enddate      CHAR(8),
+  agent_id_type            CHAR(1),
+  agent_id_no              VARCHAR2(50),
+  agent_id_begindate       CHAR(8),
+  agent_id_enddate         CHAR(8),
+  contact_id_type          CHAR(1),
+  contact_id_no            VARCHAR2(50),
+  contact_id_enddate       CHAR(8),
+  duty_name                VARCHAR2(100),
+  duty_id_type             CHAR(1),
+  duty_id_no               VARCHAR2(50),
+  duty_id_enddate          CHAR(8),
+  setup_date               CHAR(8),
+  instrepr_type            VARCHAR2(2),
+  instrepr_eng_name        VARCHAR2(200),
+  instrepr_alias_name      VARCHAR2(200),
+  control_eng_name         VARCHAR2(200),
+  control_alias_name       VARCHAR2(200),
+  link_eng_name            VARCHAR2(200),
+  link_alias_name          VARCHAR2(200),
+  link_full_name           VARCHAR2(200),
+  contact_eng_name         VARCHAR2(200),
+  contact_alias_name       VARCHAR2(200),
+  contact_full_name        VARCHAR2(200),
+  senior_manage_name       VARCHAR2(200),
+  senior_manage_eng_name   VARCHAR2(200),
+  senior_manage_alias_name VARCHAR2(200),
+  senior_manage_full_name  VARCHAR2(200),
+  fund_date                CHAR(8)
+)
+nologging;
+comment on table SETT.T_CIF_ORGAN_INFO
+  is '机构客户信息盘后表-V8.2.7.0';
+comment on column SETT.T_CIF_ORGAN_INFO.ds_date
+  is '采集日期';
+comment on column SETT.T_CIF_ORGAN_INFO.unique_id
+  is '唯一客户编码';
+comment on column SETT.T_CIF_ORGAN_INFO.branch_no
+  is '分支机构';
+comment on column SETT.T_CIF_ORGAN_INFO.organ_code
+  is '机构代码';
+comment on column SETT.T_CIF_ORGAN_INFO.organ_code_begindate
+  is '机构代码有效起始日';
+comment on column SETT.T_CIF_ORGAN_INFO.organ_code_enddate
+  is '机构代码有效截止日';
+comment on column SETT.T_CIF_ORGAN_INFO.register_fund
+  is '注册资本';
+comment on column SETT.T_CIF_ORGAN_INFO.register_money_type
+  is '注册资本币种1101';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_name
+  is '法人姓名';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_id_type
+  is '法人证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_id_no
+  is '法人证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_id_begindate
+  is '法人证件有效起始日';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_id_enddate
+  is '法人证件有效截止日';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_tel
+  is '法人联系电话';
+comment on column SETT.T_CIF_ORGAN_INFO.control_name
+  is '股东姓名';
+comment on column SETT.T_CIF_ORGAN_INFO.control_id_type
+  is '股东证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.control_id_no
+  is '股东证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.control_id_begindate
+  is '股东证件有效起始日';
+comment on column SETT.T_CIF_ORGAN_INFO.control_id_enddate
+  is '股东证件有效截止日';
+comment on column SETT.T_CIF_ORGAN_INFO.tax_reg_code
+  is '税务登记证号';
+comment on column SETT.T_CIF_ORGAN_INFO.busi_scope
+  is '经营范围';
+comment on column SETT.T_CIF_ORGAN_INFO.expire_date
+  is '企业年检到期日';
+comment on column SETT.T_CIF_ORGAN_INFO.entriprise_type
+  is '企业类别2008';
+comment on column SETT.T_CIF_ORGAN_INFO.industry_type
+  is '行业类别1058';
+comment on column SETT.T_CIF_ORGAN_INFO.data_source
+  is '数据来源';
+comment on column SETT.T_CIF_ORGAN_INFO.state_owned_prop
+  is '国有属性';
+comment on column SETT.T_CIF_ORGAN_INFO.market_prop
+  is '上市属性';
+comment on column SETT.T_CIF_ORGAN_INFO.register_fund_prop
+  is '资本属性';
+comment on column SETT.T_CIF_ORGAN_INFO.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_CIF_ORGAN_INFO.link_name
+  is '联系人';
+comment on column SETT.T_CIF_ORGAN_INFO.link_tel
+  is '联系人电话';
+comment on column SETT.T_CIF_ORGAN_INFO.is_tax
+  is '是否涉税';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_name
+  is '经办人姓名';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_tel
+  is '经办人电话';
+comment on column SETT.T_CIF_ORGAN_INFO.contract_name
+  is '授权办理业务人员姓名';
+comment on column SETT.T_CIF_ORGAN_INFO.contract_tel
+  is '授权办理业务人员电话';
+comment on column SETT.T_CIF_ORGAN_INFO.organ_type
+  is '机构类型（恒生特有）';
+comment on column SETT.T_CIF_ORGAN_INFO.relation_id_kind
+  is '联系人证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.relation_id_no
+  is '联系人证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.relation_id_begindate
+  is '联系人证件开始日期';
+comment on column SETT.T_CIF_ORGAN_INFO.relation_id_enddate
+  is '联系人证件有效结束日期';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_id_type
+  is '经办人证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_id_no
+  is '经办人证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_id_begindate
+  is '经办人证件开始日期';
+comment on column SETT.T_CIF_ORGAN_INFO.agent_id_enddate
+  is '经办人证件结束日期';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_id_type
+  is '授权办理业务人员证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_id_no
+  is '授权办理业务人员证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_id_enddate
+  is '授权办理业务人员证件结束日期';
+comment on column SETT.T_CIF_ORGAN_INFO.duty_name
+  is '负责人姓名';
+comment on column SETT.T_CIF_ORGAN_INFO.duty_id_type
+  is '负责人证件类型1041';
+comment on column SETT.T_CIF_ORGAN_INFO.duty_id_no
+  is '负责人证件号码';
+comment on column SETT.T_CIF_ORGAN_INFO.duty_id_enddate
+  is '负责人证件结束日期';
+comment on column SETT.T_CIF_ORGAN_INFO.setup_date
+  is '成立日期';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_type
+  is '法人类别-东方个性化2114';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_eng_name
+  is '法人英文名称（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.instrepr_alias_name
+  is '法人别名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.control_eng_name
+  is '股东英文名称（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.control_alias_name
+  is '股东别名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.link_eng_name
+  is '联系人英文名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.link_alias_name
+  is '联系人别名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.link_full_name
+  is '联系人全称（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_eng_name
+  is '授权办理业务人英文名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_alias_name
+  is '授权办理业务人别名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.contact_full_name
+  is '授权办理业务人全称（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.senior_manage_name
+  is '高级管理人名称（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.senior_manage_eng_name
+  is '高级管理人英文名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.senior_manage_alias_name
+  is '高级管理人别名（瑞信方正）';
+comment on column SETT.T_CIF_ORGAN_INFO.senior_manage_full_name
+  is '高级管理人全称（瑞信方正）';
+alter table SETT.T_CIF_ORGAN_INFO
+  add constraint PK_CIF_ORGAN_INFO primary key (UNIQUE_ID);
+alter index SETT.PK_CIF_ORGAN_INFO nologging;
+

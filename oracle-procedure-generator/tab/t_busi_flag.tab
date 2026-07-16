@@ -1,0 +1,32 @@
+create table AMLCONFIG.T_BUSI_FLAG
+(
+  function_id     VARCHAR2(32) not null,
+  busi_flag       VARCHAR2(10),
+  sc_busi_flag    VARCHAR2(10),
+  busi_flag_name  VARCHAR2(64),
+  group_type      CHAR(1),
+  group_type_name VARCHAR2(40),
+  data_source     VARCHAR2(10),
+  pk_id           VARCHAR2(32) default sys_guid() not null,
+  function_type   CHAR(1)
+)
+nologging;
+comment on table AMLCONFIG.T_BUSI_FLAG
+  is '业务摘要配置表-AML-V10.0.0';
+comment on column AMLCONFIG.T_BUSI_FLAG.function_id
+  is '功能号';
+comment on column AMLCONFIG.T_BUSI_FLAG.busi_flag
+  is '业务摘要';
+comment on column AMLCONFIG.T_BUSI_FLAG.sc_busi_flag
+  is '业务摘要原值';
+comment on column AMLCONFIG.T_BUSI_FLAG.busi_flag_name
+  is '业务摘要名称';
+comment on column AMLCONFIG.T_BUSI_FLAG.group_type
+  is '组别';
+comment on column AMLCONFIG.T_BUSI_FLAG.group_type_name
+  is '组别名称';
+comment on column AMLCONFIG.T_BUSI_FLAG.data_source
+  is '数据来源';
+comment on column AMLCONFIG.T_BUSI_FLAG.pk_id
+  is '主键';
+

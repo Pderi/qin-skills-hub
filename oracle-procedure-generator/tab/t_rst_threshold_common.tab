@@ -1,0 +1,82 @@
+create table AMLCONFIG.T_RST_THRESHOLD_COMMON
+(
+  function_id       VARCHAR2(20) not null,
+  function_name     VARCHAR2(100) not null,
+  threshold_name1   VARCHAR2(100),
+  threshold_value1  VARCHAR2(100),
+  threshold_name2   VARCHAR2(100),
+  threshold_value2  VARCHAR2(100),
+  threshold_name3   VARCHAR2(100),
+  threshold_value3  VARCHAR2(100),
+  threshold_name4   VARCHAR2(100),
+  threshold_value4  VARCHAR2(100),
+  threshold_name5   VARCHAR2(100),
+  threshold_value5  VARCHAR2(100),
+  threshold_name6   VARCHAR2(100),
+  threshold_value6  VARCHAR2(100),
+  threshold_name7   VARCHAR2(100),
+  threshold_value7  VARCHAR2(100),
+  threshold_name8   VARCHAR2(100),
+  threshold_value8  VARCHAR2(100),
+  threshold_name9   VARCHAR2(100),
+  threshold_value9  VARCHAR2(100),
+  threshold_name10  VARCHAR2(100),
+  threshold_value10 VARCHAR2(20),
+  set_time          DATE default sysdate,
+  user_code         VARCHAR2(80),
+  pk_id             VARCHAR2(80) default sys_guid() not null
+)
+nologging;
+comment on table AMLCONFIG.T_RST_THRESHOLD_COMMON
+  is '可疑模型通用参数表-AML-V10.0.0';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.function_id
+  is '功能编号';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.function_name
+  is '功能名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name1
+  is '阈值1名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value1
+  is '阈值1值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name2
+  is '阈值2名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value2
+  is '阈值2值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name3
+  is '阈值3名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value3
+  is '阈值3值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name4
+  is '阈值4名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value4
+  is '阈值4值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name5
+  is '阈值5名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value5
+  is '阈值5值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name6
+  is '阈值6名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value6
+  is '阈值6值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name7
+  is '阈值7名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value7
+  is '阈值7值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name8
+  is '阈值8名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value8
+  is '阈值8值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name9
+  is '阈值9名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value9
+  is '阈值9值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_name10
+  is '阈值10名称';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.threshold_value10
+  is '阈值10值';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.set_time
+  is '设置时间';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.user_code
+  is '设置人员';
+comment on column AMLCONFIG.T_RST_THRESHOLD_COMMON.pk_id
+  is '主键';
+

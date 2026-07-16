@@ -1,0 +1,139 @@
+create table SETT.T_NOR_PROD
+(
+  ds_date                  CHAR(8) not null,
+  client_id                VARCHAR2(20) not null,
+  branch_no                VARCHAR2(6),
+  prod_full_name           VARCHAR2(100),
+  prod_name                VARCHAR2(50),
+  prod_type                VARCHAR2(60),
+  prod_code                VARCHAR2(18),
+  prod_enddate             CHAR(8),
+  manager_name             VARCHAR2(120),
+  manager_id_type          CHAR(1),
+  manager_id_no            VARCHAR2(40),
+  manager_id_enddate       CHAR(8),
+  industry_type            VARCHAR2(10),
+  busi_scope               VARCHAR2(2000),
+  address                  VARCHAR2(120),
+  register_fund            NUMBER,
+  register_money_type      CHAR(1),
+  instrepr_name            VARCHAR2(100),
+  instrepr_id_type         CHAR(1),
+  instrepr_id_no           VARCHAR2(50),
+  instrepr_id_enddate      CHAR(8),
+  control_name             VARCHAR2(500),
+  control_id_type          CHAR(1),
+  control_id_no            VARCHAR2(50),
+  control_id_enddate       CHAR(8),
+  contact_name             VARCHAR2(100),
+  contact_id_type          CHAR(1),
+  contact_id_no            VARCHAR2(50),
+  contact_id_enddate       CHAR(8),
+  sc_dict_info             VARCHAR2(2000),
+  data_source              CHAR(4),
+  duty_name                VARCHAR2(100),
+  duty_id_type             CHAR(1),
+  duty_id_no               VARCHAR2(50),
+  duty_id_enddate          VARCHAR2(50),
+  business_licence         VARCHAR2(32),
+  business_licence_enddate CHAR(8),
+  trustee_name             VARCHAR2(200),
+  trustee_id_type          CHAR(1),
+  trustee_id_no            VARCHAR2(50),
+  trustee_id_begindate     CHAR(8),
+  trustee_id_enddate       CHAR(8),
+  trustee_tel              VARCHAR2(32),
+  prod_trustee_model       VARCHAR2(10)
+)
+nologging;
+comment on table SETT.T_NOR_PROD
+  is '产品客户信息盘后表-V8.3.6.0';
+comment on column SETT.T_NOR_PROD.ds_date
+  is '采集日期';
+comment on column SETT.T_NOR_PROD.client_id
+  is '客户号';
+comment on column SETT.T_NOR_PROD.branch_no
+  is '分支机构';
+comment on column SETT.T_NOR_PROD.prod_full_name
+  is '产品全称';
+comment on column SETT.T_NOR_PROD.prod_name
+  is '产品简称';
+comment on column SETT.T_NOR_PROD.prod_type
+  is '产品类别99014';
+comment on column SETT.T_NOR_PROD.prod_code
+  is '产品编码';
+comment on column SETT.T_NOR_PROD.prod_enddate
+  is '产品到期日期';
+comment on column SETT.T_NOR_PROD.manager_name
+  is '资产管理人名称';
+comment on column SETT.T_NOR_PROD.manager_id_type
+  is '资产管理人证件类型1041';
+comment on column SETT.T_NOR_PROD.manager_id_no
+  is '资产管理人证件号码';
+comment on column SETT.T_NOR_PROD.manager_id_enddate
+  is '资产管理人证件有效期限到期日';
+comment on column SETT.T_NOR_PROD.industry_type
+  is '行业类别1058';
+comment on column SETT.T_NOR_PROD.busi_scope
+  is '经营范围';
+comment on column SETT.T_NOR_PROD.address
+  is '注册地址';
+comment on column SETT.T_NOR_PROD.register_fund
+  is '注册资本';
+comment on column SETT.T_NOR_PROD.register_money_type
+  is '注册资本币种1101';
+comment on column SETT.T_NOR_PROD.instrepr_name
+  is '法定代表人';
+comment on column SETT.T_NOR_PROD.instrepr_id_type
+  is '法定代表人身份证件类型1041';
+comment on column SETT.T_NOR_PROD.instrepr_id_no
+  is '法定代表人身份证件号码';
+comment on column SETT.T_NOR_PROD.instrepr_id_enddate
+  is '法定代表人身份证件有效期限到期日';
+comment on column SETT.T_NOR_PROD.control_name
+  is '股东姓名';
+comment on column SETT.T_NOR_PROD.control_id_type
+  is '股东证件类型1041';
+comment on column SETT.T_NOR_PROD.control_id_no
+  is '股东证件号码';
+comment on column SETT.T_NOR_PROD.control_id_enddate
+  is '股东证件有效截止日';
+comment on column SETT.T_NOR_PROD.contact_name
+  is '授权办理业务人员姓名';
+comment on column SETT.T_NOR_PROD.contact_id_type
+  is '授权办理业务人员身份证件类型1041';
+comment on column SETT.T_NOR_PROD.contact_id_no
+  is '授权办理业务人员身份证件号码';
+comment on column SETT.T_NOR_PROD.contact_id_enddate
+  is '授权办理业务人员身份证件有效期限到期日';
+comment on column SETT.T_NOR_PROD.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_NOR_PROD.data_source
+  is '数据来源';
+comment on column SETT.T_NOR_PROD.duty_name
+  is '负责人姓名';
+comment on column SETT.T_NOR_PROD.duty_id_type
+  is '负责人身份证件类型1041';
+comment on column SETT.T_NOR_PROD.duty_id_no
+  is '负责人身份证件号码';
+comment on column SETT.T_NOR_PROD.duty_id_enddate
+  is '负责人身份证件有效期限到期日';
+comment on column SETT.T_NOR_PROD.business_licence
+  is '营业部执照';
+comment on column SETT.T_NOR_PROD.business_licence_enddate
+  is '经营执照有效期限到期日';
+comment on column SETT.T_NOR_PROD.trustee_name
+  is '托管人名称';
+comment on column SETT.T_NOR_PROD.trustee_id_type
+  is '托管人证件类型1041';
+comment on column SETT.T_NOR_PROD.trustee_id_no
+  is '托管人证件号码';
+comment on column SETT.T_NOR_PROD.trustee_id_begindate
+  is '托管人证件有效起始日';
+comment on column SETT.T_NOR_PROD.trustee_id_enddate
+  is '托管人证件有效截止日';
+comment on column SETT.T_NOR_PROD.trustee_tel
+  is '托管人电话';
+comment on column SETT.T_NOR_PROD.prod_trustee_model
+  is '产品托管模式';
+

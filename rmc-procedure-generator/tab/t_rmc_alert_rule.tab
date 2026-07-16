@@ -1,0 +1,18 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_ALERT_RULE
+-- 说明:   预警规则配置表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+RULE_NAME       VARCHAR2(200)                             规则名称
+ALERT_TYPE      VARCHAR2(50)                              预警类型(RATING/TRADE/RULE)
+ALERT_LEVEL     VARCHAR2(10)                              预警级别(HIGH/MEDIUM/LOW)
+THRESHOLD_VALUE NUMBER(18,2)                              触发阈值
+THRESHOLD_UNIT  VARCHAR2(20)                              阈值单位(AMOUNT/COUNT/RATE)
+TIME_WINDOW     NUMBER(10)                                时间窗口(天)
+HANDLER_USER    VARCHAR2(80)                              默认处理人
+ESCALATE_DAYS   NUMBER(5)                                 超时升级天数
+STATUS          VARCHAR2(20)        DEFAULT '1'           状态(1=启用,0=停用)
+RULE_DESC       VARCHAR2(500)                             规则描述

@@ -1,0 +1,37 @@
+create table SETT.T_NOR_BANKARG
+(
+  ds_date      CHAR(8) not null,
+  bank_no      VARCHAR2(6) not null,
+  bank_name    VARCHAR2(64),
+  bank_type    CHAR(1),
+  branch_no    VARCHAR2(6) not null,
+  init_date    CHAR(8),
+  bank_status  CHAR(1),
+  data_source  CHAR(4),
+  sc_dict_info VARCHAR2(2000)
+)
+nologging;
+comment on table SETT.T_NOR_BANKARG
+  is '银行参数表-V8.0.0.0';
+comment on column SETT.T_NOR_BANKARG.ds_date
+  is '采集日期';
+comment on column SETT.T_NOR_BANKARG.bank_no
+  is '银行代码';
+comment on column SETT.T_NOR_BANKARG.bank_name
+  is '银行名称';
+comment on column SETT.T_NOR_BANKARG.bank_type
+  is '银行类型';
+comment on column SETT.T_NOR_BANKARG.branch_no
+  is '分支机构';
+comment on column SETT.T_NOR_BANKARG.init_date
+  is '交易日期';
+comment on column SETT.T_NOR_BANKARG.bank_status
+  is '交易状态';
+comment on column SETT.T_NOR_BANKARG.data_source
+  is '数据来源';
+comment on column SETT.T_NOR_BANKARG.sc_dict_info
+  is '字典原值';
+alter table SETT.T_NOR_BANKARG
+  add constraint PK_SETT_NOR_BANKARG primary key (BANK_NO, BRANCH_NO);
+alter index SETT.PK_SETT_NOR_BANKARG nologging;
+

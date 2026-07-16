@@ -1,0 +1,394 @@
+create table HIST.T_BANKTRANSFER
+(
+  busi_date           CHAR(8),
+  serial_no           VARCHAR2(30),
+  bank_no             VARCHAR2(6),
+  money_type          CHAR(1),
+  fund_account        VARCHAR2(20),
+  branch_no           VARCHAR2(6),
+  source_flag         CHAR(1),
+  bktrans_status      CHAR(1),
+  trans_type          CHAR(2),
+  bank_account        VARCHAR2(32),
+  client_account      VARCHAR2(40),
+  occur_balance       NUMBER(23,2),
+  tip                 NUMBER(23,2),
+  post_balance        NUMBER(23,2),
+  bk_serial_no        VARCHAR2(30),
+  sc_serial_no        VARCHAR2(30),
+  business_time       CHAR(8),
+  report_time         CHAR(8),
+  id_type             CHAR(1),
+  id_no               VARCHAR2(50),
+  op_entrust_way      CHAR(1),
+  op_branch_no        VARCHAR2(6),
+  op_station          VARCHAR2(1000),
+  operator_no         VARCHAR2(20),
+  client_id           VARCHAR2(20),
+  error_no            VARCHAR2(30),
+  market_no           VARCHAR2(5),
+  stock_account       VARCHAR2(20),
+  organ_flag          CHAR(1),
+  busin_type          CHAR(1),
+  bank_error_info     VARCHAR2(255),
+  remark              VARCHAR2(1000),
+  auto_trans          CHAR(1),
+  bank_account_dest   VARCHAR2(50),
+  client_account_dest VARCHAR2(50),
+  book_account        VARCHAR2(50),
+  data_source         CHAR(4),
+  trade_date          CHAR(8),
+  ds_date             CHAR(8),
+  sub_busi_type       VARCHAR2(3),
+  busi_type           CHAR(1),
+  unique_id           VARCHAR2(64),
+  sc_dict_info        VARCHAR2(2000),
+  cpu                 VARCHAR2(50),
+  mac                 VARCHAR2(20),
+  mobile              VARCHAR2(64),
+  hdd                 VARCHAR2(32),
+  computer_name       VARCHAR2(100),
+  ip                  VARCHAR2(46),
+  uuid                VARCHAR2(32),
+  imei                VARCHAR2(32),
+  imsi                VARCHAR2(50),
+  rmpn                VARCHAR2(32),
+  idfv                VARCHAR2(50),
+  umpn                VARCHAR2(32)
+)
+partition by range (BUSI_DATE)
+(
+  partition NOR_BANKTRANSFER201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition NOR_BANKTRANSFER201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition NOR_BANKTRANSFER201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition NOR_BANKTRANSFER201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition NOR_BANKTRANSFER201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition NOR_BANKTRANSFER202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition NOR_BANKTRANSFER202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition NOR_BANKTRANSFER202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition NOR_BANKTRANSFER202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFER202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition NOR_BANKTRANSFERMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_BANKTRANSFER
+  is '银证转账历史表-V8.3.2.0';
+comment on column HIST.T_BANKTRANSFER.busi_date
+  is '业务日期';
+comment on column HIST.T_BANKTRANSFER.serial_no
+  is '流水号';
+comment on column HIST.T_BANKTRANSFER.bank_no
+  is '银行代码';
+comment on column HIST.T_BANKTRANSFER.money_type
+  is '币种1101';
+comment on column HIST.T_BANKTRANSFER.fund_account
+  is '资金账户';
+comment on column HIST.T_BANKTRANSFER.branch_no
+  is '营业部';
+comment on column HIST.T_BANKTRANSFER.source_flag
+  is '发起方1609';
+comment on column HIST.T_BANKTRANSFER.bktrans_status
+  is '请求状态';
+comment on column HIST.T_BANKTRANSFER.trans_type
+  is '交易类型1620';
+comment on column HIST.T_BANKTRANSFER.bank_account
+  is '银行账号';
+comment on column HIST.T_BANKTRANSFER.client_account
+  is '客户账号';
+comment on column HIST.T_BANKTRANSFER.occur_balance
+  is '发生金额';
+comment on column HIST.T_BANKTRANSFER.tip
+  is '手续费';
+comment on column HIST.T_BANKTRANSFER.post_balance
+  is '发生后金额';
+comment on column HIST.T_BANKTRANSFER.bk_serial_no
+  is '银行流水号';
+comment on column HIST.T_BANKTRANSFER.sc_serial_no
+  is '证券端关联流水号';
+comment on column HIST.T_BANKTRANSFER.business_time
+  is '成交时间';
+comment on column HIST.T_BANKTRANSFER.report_time
+  is '申报时间';
+comment on column HIST.T_BANKTRANSFER.id_type
+  is '证件类型1041';
+comment on column HIST.T_BANKTRANSFER.id_no
+  is '证件号码';
+comment on column HIST.T_BANKTRANSFER.op_entrust_way
+  is '委托方式1201';
+comment on column HIST.T_BANKTRANSFER.op_branch_no
+  is '操作员分支机构';
+comment on column HIST.T_BANKTRANSFER.op_station
+  is '操作站点';
+comment on column HIST.T_BANKTRANSFER.operator_no
+  is '操作员';
+comment on column HIST.T_BANKTRANSFER.client_id
+  is '客户号';
+comment on column HIST.T_BANKTRANSFER.error_no
+  is '错误代码';
+comment on column HIST.T_BANKTRANSFER.market_no
+  is '市场代码1301';
+comment on column HIST.T_BANKTRANSFER.stock_account
+  is '证券账户';
+comment on column HIST.T_BANKTRANSFER.organ_flag
+  is '机构标志1048';
+comment on column HIST.T_BANKTRANSFER.busin_type
+  is '业务类型1205';
+comment on column HIST.T_BANKTRANSFER.bank_error_info
+  is '银行错误信息';
+comment on column HIST.T_BANKTRANSFER.remark
+  is '备注';
+comment on column HIST.T_BANKTRANSFER.auto_trans
+  is '是否自动转账';
+comment on column HIST.T_BANKTRANSFER.bank_account_dest
+  is '转入银行账号';
+comment on column HIST.T_BANKTRANSFER.client_account_dest
+  is '转入存管资金账号';
+comment on column HIST.T_BANKTRANSFER.book_account
+  is '银行簿记账号';
+comment on column HIST.T_BANKTRANSFER.data_source
+  is '数据来源';
+comment on column HIST.T_BANKTRANSFER.trade_date
+  is '交易日期';
+comment on column HIST.T_BANKTRANSFER.ds_date
+  is '采集日期';
+comment on column HIST.T_BANKTRANSFER.sub_busi_type
+  is '业务类型子项';
+comment on column HIST.T_BANKTRANSFER.busi_type
+  is '业务类型';
+comment on column HIST.T_BANKTRANSFER.unique_id
+  is '唯一客户编号';
+comment on column HIST.T_BANKTRANSFER.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_BANKTRANSFER.cpu
+  is 'CPU';
+comment on column HIST.T_BANKTRANSFER.mac
+  is 'MAC地址';
+comment on column HIST.T_BANKTRANSFER.mobile
+  is '手机号';
+comment on column HIST.T_BANKTRANSFER.hdd
+  is '硬盘序列号';
+comment on column HIST.T_BANKTRANSFER.computer_name
+  is '计算机名称';
+comment on column HIST.T_BANKTRANSFER.ip
+  is 'IP地址';
+comment on column HIST.T_BANKTRANSFER.uuid
+  is 'UUID识别码';
+comment on column HIST.T_BANKTRANSFER.imei
+  is '手机IMEI';
+comment on column HIST.T_BANKTRANSFER.imsi
+  is '国际移动用户识别码';
+comment on column HIST.T_BANKTRANSFER.rmpn
+  is 'RMPN注册手机号';
+comment on column HIST.T_BANKTRANSFER.idfv
+  is 'IOS设备广告识别符';
+comment on column HIST.T_BANKTRANSFER.umpn
+  is '实际使用手机号码';
+create index HIST.IDX_NOR_BANKTRANSFER_01 on HIST.T_BANKTRANSFER (BUSI_DATE)
+  nologging  local;
+

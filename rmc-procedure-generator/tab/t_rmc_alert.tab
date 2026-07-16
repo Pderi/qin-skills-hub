@@ -1,0 +1,20 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_ALERT
+-- 说明:   风险预警记录表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+CLIENT_ID       VARCHAR2(80)                              客户编号
+CLIENT_NAME     VARCHAR2(200)                             客户名称
+ALERT_TYPE      VARCHAR2(50)                              预警类型(RATING/TRADE/RULE)
+ALERT_LEVEL     VARCHAR2(10)                              预警级别(HIGH/MEDIUM/LOW)
+ALERT_SOURCE    VARCHAR2(80)                              预警来源(规则ID或手工)
+ALERT_DESC      VARCHAR2(500)                             预警描述
+HANDLE_STATUS   VARCHAR2(20)        DEFAULT 'PENDING'     处理状态(PENDING/DISPATCHED/RESOLVED/ESCALATED/CLOSED)
+HANDLE_USER     VARCHAR2(80)                              当前处理人
+DISPATCH_DATE   DATE                                      分派日期
+HANDLE_DATE     DATE                                      处理日期
+HANDLE_REMARK   VARCHAR2(500)                             处理备注
+EXPIRE_DATE     DATE                                      超时日期(用于升级判断)

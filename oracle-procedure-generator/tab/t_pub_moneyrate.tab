@@ -1,0 +1,31 @@
+create table SETT.T_PUB_MONEYRATE
+(
+  begin_date       CHAR(8),
+  end_date         CHAR(8),
+  money_type       CHAR(1),
+  rate             NUMBER,
+  local_money_type CHAR(1) default '0',
+  pk_id            VARCHAR2(32) default sys_guid() not null,
+  sc_dict_info     VARCHAR2(2000)
+)
+nologging;
+comment on table SETT.T_PUB_MONEYRATE
+  is '汇率盘后表-V8.1.0.0（每日从资讯系统转）';
+comment on column SETT.T_PUB_MONEYRATE.begin_date
+  is '开始日期';
+comment on column SETT.T_PUB_MONEYRATE.end_date
+  is '结束日期';
+comment on column SETT.T_PUB_MONEYRATE.money_type
+  is '币种1101';
+comment on column SETT.T_PUB_MONEYRATE.rate
+  is '汇率';
+comment on column SETT.T_PUB_MONEYRATE.local_money_type
+  is '本位币种';
+comment on column SETT.T_PUB_MONEYRATE.pk_id
+  is '主键';
+comment on column SETT.T_PUB_MONEYRATE.sc_dict_info
+  is '字典原值';
+alter table SETT.T_PUB_MONEYRATE
+  add constraint PK_PUB_MONEYRATE primary key (PK_ID);
+alter index SETT.PK_PUB_MONEYRATE nologging;
+

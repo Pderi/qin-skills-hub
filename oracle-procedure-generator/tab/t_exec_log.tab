@@ -1,0 +1,109 @@
+create table AMLDATA.T_EXEC_LOG
+(
+  pk_id       VARCHAR2(32) default sys_guid(),
+  exec_date   CHAR(8) default to_char(sysdate,'yyyymmdd'),
+  exec_time   CHAR(8) default to_char(sysdate,'hh24:mi:ss'),
+  object_name VARCHAR2(120) default '@',
+  exec_step   NUMBER,
+  dml_type    CHAR(1) default '@',
+  dml_count   NUMBER,
+  remark      VARCHAR2(128),
+  cost_time   NUMBER,
+  op_user_id  VARCHAR2(32) default 'admin'
+)
+partition by range (EXEC_DATE)
+(
+  partition EXEC_LOG202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition EXEC_LOG202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition EXEC_LOG202401 values less than ('20240200')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202402 values less than ('20240300')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202403 values less than ('20240400')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202404 values less than ('20240500')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202405 values less than ('20240600')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202406 values less than ('20240700')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202407 values less than ('20240800')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202408 values less than ('20240900')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202409 values less than ('20241000')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202410 values less than ('20241100')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202411 values less than ('20241200')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOG202412 values less than ('20241300')
+    tablespace TS_HIST_2024,
+  partition EXEC_LOGMAX values less than (MAXVALUE)
+    tablespace TS_AMLDATA
+);
+comment on column AMLDATA.T_EXEC_LOG.pk_id
+  is '主键,pgsql数据库必须有一个类似主键功能的字段';
+comment on column AMLDATA.T_EXEC_LOG.exec_date
+  is '执行日期';
+comment on column AMLDATA.T_EXEC_LOG.exec_time
+  is '执行时间';
+comment on column AMLDATA.T_EXEC_LOG.object_name
+  is '任务名称或者编号';
+comment on column AMLDATA.T_EXEC_LOG.exec_step
+  is '执行步骤';
+comment on column AMLDATA.T_EXEC_LOG.dml_type
+  is '执行类型I:INSERT;D:DELETE;U:UPDATE;S:SELECT';
+comment on column AMLDATA.T_EXEC_LOG.dml_count
+  is '增删改数量(查询可不计)';
+comment on column AMLDATA.T_EXEC_LOG.cost_time
+  is '执行时长(秒)';
+comment on column AMLDATA.T_EXEC_LOG.op_user_id
+  is '默认系统操作，其他写实际操作人USER_ID';
+

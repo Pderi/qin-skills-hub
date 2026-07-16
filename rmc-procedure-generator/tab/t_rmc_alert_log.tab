@@ -1,0 +1,14 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_ALERT_LOG
+-- 说明:   预警操作日志表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+ALERT_PK_ID     VARCHAR2(80)                              关联预警表PK_ID
+ACTION_TYPE     VARCHAR2(20)                              操作类型(CREATE/DISPATCH/RESOLVE/ESCALATE/CLOSE)
+ACTION_USER     VARCHAR2(80)                              操作人
+ACTION_TIME     DATE               DEFAULT SYSDATE       操作时间
+ACTION_REMARK   VARCHAR2(500)                             操作备注
+OLD_STATUS      VARCHAR2(20)                              变更前状态
+NEW_STATUS      VARCHAR2(20)                              变更后状态

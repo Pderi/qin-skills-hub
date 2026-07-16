@@ -1,0 +1,63 @@
+create table SETT.T_PUB_BRANCH
+(
+  branch_no     VARCHAR2(6),
+  branch_name   VARCHAR2(50),
+  up_branch_no  VARCHAR2(6),
+  branch_type   CHAR(1),
+  local_no      VARCHAR2(10),
+  contact       VARCHAR2(50),
+  tel           VARCHAR2(20),
+  zipcode       VARCHAR2(6),
+  address       VARCHAR2(200),
+  data_source   CHAR(4),
+  open_date     CHAR(8),
+  ds_date       CHAR(8),
+  rec_gen_time  TIMESTAMP(6),
+  rec_upd_time  TIMESTAMP(6),
+  legal_code    CHAR(4) default 'JG01',
+  sc_dict_info  VARCHAR2(2000),
+  rpnc          VARCHAR2(16),
+  security_code VARCHAR2(16)
+)
+nologging;
+comment on table SETT.T_PUB_BRANCH
+  is '分支机构表-V8.0.0.0';
+comment on column SETT.T_PUB_BRANCH.branch_no
+  is '分支机构';
+comment on column SETT.T_PUB_BRANCH.branch_name
+  is '机构名称';
+comment on column SETT.T_PUB_BRANCH.up_branch_no
+  is '上级分支机构';
+comment on column SETT.T_PUB_BRANCH.branch_type
+  is '机构类别';
+comment on column SETT.T_PUB_BRANCH.local_no
+  is '行政区域码';
+comment on column SETT.T_PUB_BRANCH.contact
+  is '联系人姓名';
+comment on column SETT.T_PUB_BRANCH.tel
+  is '联系电话';
+comment on column SETT.T_PUB_BRANCH.zipcode
+  is '邮政编码';
+comment on column SETT.T_PUB_BRANCH.address
+  is '联系地址';
+comment on column SETT.T_PUB_BRANCH.data_source
+  is '数据来源';
+comment on column SETT.T_PUB_BRANCH.open_date
+  is '创建日期';
+comment on column SETT.T_PUB_BRANCH.ds_date
+  is '采集日期';
+comment on column SETT.T_PUB_BRANCH.rec_gen_time
+  is '记录生成日期';
+comment on column SETT.T_PUB_BRANCH.rec_upd_time
+  is '记录更新日期';
+comment on column SETT.T_PUB_BRANCH.legal_code
+  is '法人机构编码';
+comment on column SETT.T_PUB_BRANCH.sc_dict_info
+  is '字典原值';
+comment on column SETT.T_PUB_BRANCH.rpnc
+  is '上报网点代码';
+comment on column SETT.T_PUB_BRANCH.security_code
+  is '金融机构编码';
+create unique index SETT.PK_PUT_BRANCH on SETT.T_PUB_BRANCH (BRANCH_NO)
+  nologging;
+

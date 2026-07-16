@@ -1,0 +1,365 @@
+create table HIST.T_FUNDJOUR
+(
+  busi_date        CHAR(8) not null,
+  occur_time       CHAR(8),
+  serial_no        NUMBER not null,
+  client_id        VARCHAR2(20),
+  branch_no        VARCHAR2(6) not null,
+  fund_account     VARCHAR2(20) not null,
+  money_type       CHAR(1) not null,
+  occur_balance    NUMBER(23,4),
+  post_balance     NUMBER(23,4),
+  busi_flag        VARCHAR2(10),
+  busi_status      CHAR(1),
+  bank_no          VARCHAR2(10),
+  entrust_way      VARCHAR2(2),
+  entrust_station  VARCHAR2(1000),
+  operator_no      VARCHAR2(20),
+  remark           VARCHAR2(1000),
+  sc_busi_flag     VARCHAR2(20),
+  data_source      CHAR(4),
+  busi_type        CHAR(1),
+  sub_busi_type    VARCHAR2(3),
+  ds_date          CHAR(8),
+  unique_id        VARCHAR2(64),
+  sc_dict_info     VARCHAR2(2000),
+  ip               VARCHAR2(46),
+  mac              VARCHAR2(20),
+  mobile           VARCHAR2(64),
+  imei             VARCHAR2(32),
+  uuid             VARCHAR2(50),
+  double_check_emp VARCHAR2(20),
+  hdd              VARCHAR2(32),
+  rmpn             VARCHAR2(32),
+  idfv             VARCHAR2(50),
+  imsi             VARCHAR2(50),
+  third_flag       CHAR(1),
+  umpn             VARCHAR2(32),
+  mac_address      VARCHAR2(64),
+  ip_address       VARCHAR2(64)
+)
+partition by range (BUSI_DATE)
+(
+  partition NOR_FUNDJOUR201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition NOR_FUNDJOUR201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition NOR_FUNDJOUR201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition NOR_FUNDJOUR201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition NOR_FUNDJOUR201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition NOR_FUNDJOUR202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition NOR_FUNDJOUR202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition NOR_FUNDJOUR202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition NOR_FUNDJOUR202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition NOR_FUNDJOUR202401 values less than ('20240200')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202402 values less than ('20240300')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202403 values less than ('20240400')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202404 values less than ('20240500')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202405 values less than ('20240600')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202406 values less than ('20240700')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202407 values less than ('20240800')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202408 values less than ('20240900')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202409 values less than ('20241000')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202410 values less than ('20241100')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202411 values less than ('20241200')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOUR202412 values less than ('20241300')
+    tablespace TS_HIST_2024,
+  partition NOR_FUNDJOURMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_FUNDJOUR
+  is '资金流水历史表-V8.3.2.0';
+comment on column HIST.T_FUNDJOUR.busi_date
+  is '业务日期';
+comment on column HIST.T_FUNDJOUR.occur_time
+  is '发生时间';
+comment on column HIST.T_FUNDJOUR.serial_no
+  is '流水号';
+comment on column HIST.T_FUNDJOUR.client_id
+  is '客户号';
+comment on column HIST.T_FUNDJOUR.branch_no
+  is '营业部';
+comment on column HIST.T_FUNDJOUR.fund_account
+  is '资金账户';
+comment on column HIST.T_FUNDJOUR.money_type
+  is '币种1101';
+comment on column HIST.T_FUNDJOUR.occur_balance
+  is '发生金额';
+comment on column HIST.T_FUNDJOUR.post_balance
+  is '发生后金额';
+comment on column HIST.T_FUNDJOUR.busi_flag
+  is '业务摘要0';
+comment on column HIST.T_FUNDJOUR.busi_status
+  is '业务状态1213';
+comment on column HIST.T_FUNDJOUR.bank_no
+  is '银行代码';
+comment on column HIST.T_FUNDJOUR.entrust_way
+  is '委托方式1201';
+comment on column HIST.T_FUNDJOUR.entrust_station
+  is '委托站点';
+comment on column HIST.T_FUNDJOUR.operator_no
+  is '操作员';
+comment on column HIST.T_FUNDJOUR.remark
+  is '备注';
+comment on column HIST.T_FUNDJOUR.sc_busi_flag
+  is '柜台摘要代码';
+comment on column HIST.T_FUNDJOUR.data_source
+  is '数据来源';
+comment on column HIST.T_FUNDJOUR.busi_type
+  is '业务类型';
+comment on column HIST.T_FUNDJOUR.sub_busi_type
+  is '业务类型子项';
+comment on column HIST.T_FUNDJOUR.ds_date
+  is '采集日期';
+comment on column HIST.T_FUNDJOUR.unique_id
+  is '唯一客户编号';
+comment on column HIST.T_FUNDJOUR.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_FUNDJOUR.ip
+  is 'IP地址';
+comment on column HIST.T_FUNDJOUR.mac
+  is 'MAC地址';
+comment on column HIST.T_FUNDJOUR.mobile
+  is '手机号';
+comment on column HIST.T_FUNDJOUR.imei
+  is '国际移动设备识别码';
+comment on column HIST.T_FUNDJOUR.uuid
+  is '通用唯一识别码';
+comment on column HIST.T_FUNDJOUR.double_check_emp
+  is '复核人';
+comment on column HIST.T_FUNDJOUR.hdd
+  is '硬盘序列号';
+comment on column HIST.T_FUNDJOUR.rmpn
+  is 'RMPN注册手机号';
+comment on column HIST.T_FUNDJOUR.idfv
+  is 'IOS设备广告识别符';
+comment on column HIST.T_FUNDJOUR.imsi
+  is '国际移动用户识别码';
+comment on column HIST.T_FUNDJOUR.third_flag
+  is '第三者标志';
+comment on column HIST.T_FUNDJOUR.umpn
+  is '实际使用手机号码';
+create index HIST.IDX_NOR_FUNDJOUR_01 on HIST.T_FUNDJOUR (BUSI_DATE, CLIENT_ID, MONEY_TYPE)
+  nologging  local;
+create index HIST.IDX_NOR_FUNDJOUR_02 on HIST.T_FUNDJOUR (BUSI_DATE, BUSI_FLAG)
+  nologging  local;
+alter table HIST.T_FUNDJOUR
+  add constraint PK_HIST_NOR_FUNDJOUR primary key (BUSI_DATE, SERIAL_NO, BRANCH_NO, FUND_ACCOUNT, MONEY_TYPE);
+alter index HIST.PK_HIST_NOR_FUNDJOUR nologging;
+

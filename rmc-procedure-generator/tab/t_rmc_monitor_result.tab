@@ -1,0 +1,18 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_MONITOR_RESULT
+-- 说明:   交易监控结果汇总表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+CLIENT_ID       VARCHAR2(80)                              客户编号
+CLIENT_NAME     VARCHAR2(200)                             客户名称
+TRADE_ID        VARCHAR2(80)                              交易流水号
+RULE_ID         VARCHAR2(80)                              命中规则ID
+HIT_TYPE        VARCHAR2(50)                              命中类型(LARGE/ABNORMAL/CONCENTRATION)
+TRADE_AMOUNT    NUMBER(18,2)                              交易金额
+HANDLE_STATUS   VARCHAR2(20)        DEFAULT '0'           处理状态(0=待处理,1=已处理)
+HANDLE_USER     VARCHAR2(80)                              处理人
+HANDLE_DATE     DATE                                      处理日期
+HANDLE_REMARK   VARCHAR2(500)                             处理备注

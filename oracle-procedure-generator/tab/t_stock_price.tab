@@ -1,0 +1,326 @@
+create table HIST.T_STOCK_PRICE
+(
+  busi_date        CHAR(8) not null,
+  market_no        VARCHAR2(5) not null,
+  stock_code       VARCHAR2(20) not null,
+  close_price      NUMBER(23,4),
+  full_price       NUMBER(23,4),
+  net_price        NUMBER(23,4),
+  data_source      VARCHAR2(30),
+  create_date      CHAR(8),
+  create_user      VARCHAR2(80) default 'admin' not null,
+  create_time      DATE default SYSDATE,
+  last_close_price NUMBER(23,4),
+  ds_date          CHAR(8),
+  high_price       NUMBER(23,4),
+  low_price        NUMBER(23,4),
+  stock_name       VARCHAR2(200),
+  status           CHAR(1),
+  uplimit          NUMBER(23,4),
+  downlimit        NUMBER(23,4),
+  open_price       NUMBER(23,4),
+  deal_balance_sum NUMBER(23,4),
+  deal_amount_sum  NUMBER(23,4),
+  sc_dict_info     VARCHAR2(2000),
+  hold_qty         NUMBER,
+  fair_price       NUMBER
+)
+partition by range (BUSI_DATE)
+(
+  partition STOCK_PRICE201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition STOCK_PRICE201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition STOCK_PRICE201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition STOCK_PRICE201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition STOCK_PRICE201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition STOCK_PRICE202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition STOCK_PRICE202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition STOCK_PRICE202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition STOCK_PRICE202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition STOCK_PRICE202401 values less than ('20240200')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202402 values less than ('20240300')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202403 values less than ('20240400')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202404 values less than ('20240500')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202405 values less than ('20240600')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202406 values less than ('20240700')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202407 values less than ('20240800')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202408 values less than ('20240900')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202409 values less than ('20241000')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202410 values less than ('20241100')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202411 values less than ('20241200')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICE202412 values less than ('20241300')
+    tablespace TS_HIST_2024,
+  partition STOCK_PRICEMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_STOCK_PRICE
+  is '证券行情历史表-V8.1.0.0';
+comment on column HIST.T_STOCK_PRICE.busi_date
+  is '业务日期';
+comment on column HIST.T_STOCK_PRICE.market_no
+  is '市场代码1301';
+comment on column HIST.T_STOCK_PRICE.stock_code
+  is '证券代码';
+comment on column HIST.T_STOCK_PRICE.close_price
+  is '收盘价';
+comment on column HIST.T_STOCK_PRICE.full_price
+  is '全价';
+comment on column HIST.T_STOCK_PRICE.net_price
+  is '净价';
+comment on column HIST.T_STOCK_PRICE.data_source
+  is '数据来源';
+comment on column HIST.T_STOCK_PRICE.create_date
+  is '创建日期';
+comment on column HIST.T_STOCK_PRICE.create_user
+  is '创建人员';
+comment on column HIST.T_STOCK_PRICE.create_time
+  is '创建时间';
+comment on column HIST.T_STOCK_PRICE.last_close_price
+  is '昨收盘';
+comment on column HIST.T_STOCK_PRICE.ds_date
+  is '采集日期';
+comment on column HIST.T_STOCK_PRICE.high_price
+  is '最高价';
+comment on column HIST.T_STOCK_PRICE.low_price
+  is '最低价';
+comment on column HIST.T_STOCK_PRICE.stock_name
+  is '证券名称';
+comment on column HIST.T_STOCK_PRICE.status
+  is '是否停牌1Y0N';
+comment on column HIST.T_STOCK_PRICE.uplimit
+  is '涨停价';
+comment on column HIST.T_STOCK_PRICE.downlimit
+  is '跌停价';
+comment on column HIST.T_STOCK_PRICE.open_price
+  is '开盘价';
+comment on column HIST.T_STOCK_PRICE.deal_balance_sum
+  is '市场成交金额';
+comment on column HIST.T_STOCK_PRICE.deal_amount_sum
+  is '市场成交数量';
+comment on column HIST.T_STOCK_PRICE.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_STOCK_PRICE.hold_qty
+  is '净持仓';
+comment on column HIST.T_STOCK_PRICE.fair_price
+  is '公允价格';
+alter table HIST.T_STOCK_PRICE
+  add constraint PK_HIST_STOCK_PRICE primary key (BUSI_DATE, MARKET_NO, STOCK_CODE);
+alter index HIST.PK_HIST_STOCK_PRICE nologging;
+

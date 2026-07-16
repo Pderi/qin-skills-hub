@@ -1,0 +1,13 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_MONITOR_SUMMARY
+-- 说明:   交易监控按客户汇总表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+CLIENT_ID       VARCHAR2(80)                              客户编号
+CLIENT_NAME     VARCHAR2(200)                             客户名称
+HIT_COUNT       NUMBER(10)                                命中次数
+TOTAL_AMOUNT    NUMBER(18,2)                              命中总金额
+MAX_AMOUNT      NUMBER(18,2)                              单笔最大金额

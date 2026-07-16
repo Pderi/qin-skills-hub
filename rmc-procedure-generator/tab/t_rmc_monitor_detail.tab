@@ -1,0 +1,16 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_MONITOR_DETAIL
+-- 说明:   交易监控明细表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+RESULT_PK_ID    VARCHAR2(80)                              关联汇总表PK_ID
+CLIENT_ID       VARCHAR2(80)                              客户编号
+CLIENT_NAME     VARCHAR2(200)                             客户名称
+TRADE_ID        VARCHAR2(80)                              交易流水号
+TRADE_AMOUNT    NUMBER(18,2)                              交易金额
+TRADE_TIME      DATE                                      交易时间
+RULE_ID         VARCHAR2(80)                              命中规则ID
+HIT_REASON      VARCHAR2(500)                             命中原因

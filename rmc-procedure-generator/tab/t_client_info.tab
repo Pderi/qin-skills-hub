@@ -1,0 +1,16 @@
+-- ============================================================
+-- 表名:   RMD.T_CLIENT_INFO
+-- 说明:   客户基础信息表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+CLIENT_ID       VARCHAR2(80)                              客户编号
+CLIENT_NAME     VARCHAR2(200)                             客户名称
+CLIENT_TYPE     VARCHAR2(20)                              客户类型(1=个人,2=企业)
+ID_TYPE         VARCHAR2(10)                              证件类型
+ID_NO           VARCHAR2(50)                              证件号码
+INDUSTRY        VARCHAR2(50)                              所属行业
+RISK_LEVEL      VARCHAR2(10)                              当前风险等级
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+STATUS          VARCHAR2(20)        DEFAULT '1'           状态(1=正常,0=停用)

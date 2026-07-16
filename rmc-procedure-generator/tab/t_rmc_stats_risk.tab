@@ -1,0 +1,17 @@
+-- ============================================================
+-- 表名:   RMD.T_RMC_STATS_RISK
+-- 说明:   风险指标统计结果表
+-- ============================================================
+-- COLUMN_NAME     DATA_TYPE           NULLABLE  DEFAULT     COMMENT
+-- ------------------------------------------------------------
+PK_ID           VARCHAR2(80)        NOT NULL              主键
+BUSI_DATE       VARCHAR2(8)                               业务日期(YYYYMMDD)
+STAT_DATE_START VARCHAR2(8)                               统计区间起始日
+STAT_DATE_END   VARCHAR2(8)                               统计区间截止日
+STAT_TYPE       VARCHAR2(20)                              统计类型(DAILY/MONTHLY/QUARTERLY/YEARLY)
+DIMENSION1      VARCHAR2(80)                              统计维度1(如风险等级)
+DIMENSION2      VARCHAR2(80)                              统计维度2(如客户类型)
+TOTAL_COUNT     NUMBER(10)                                总数
+TOTAL_AMOUNT    NUMBER(18,2)                              总金额
+RATE            NUMBER(5,4)                               占比(落库小数,如0.15表示15%)
+AVG_AMOUNT      NUMBER(18,2)                              平均金额

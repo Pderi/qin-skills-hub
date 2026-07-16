@@ -1,0 +1,422 @@
+create table HIST.T_ENTRUST
+(
+  busi_date       CHAR(8) not null,
+  occur_time      CHAR(9),
+  entrust_no      VARCHAR2(50) not null,
+  client_id       VARCHAR2(20),
+  branch_no       VARCHAR2(6) not null,
+  fund_account    VARCHAR2(20),
+  stock_account   VARCHAR2(20) not null,
+  report_account  VARCHAR2(20),
+  market_no       VARCHAR2(5) not null,
+  stock_code      VARCHAR2(20) not null,
+  entrust_amount  NUMBER(23,4),
+  entrust_price   NUMBER(23,4),
+  deal_amount     NUMBER(23,4),
+  deal_price      NUMBER(23,4),
+  withdraw_amount NUMBER(23,4),
+  deal_balance    NUMBER(23,4),
+  clear_balance   NUMBER(23,4),
+  entrust_bs      CHAR(1),
+  entrust_way     VARCHAR2(2),
+  entrust_type    CHAR(1),
+  entrust_status  CHAR(1),
+  entrust_station VARCHAR2(1000),
+  entrust_prop    VARCHAR2(3),
+  report_time     CHAR(9),
+  report_no       VARCHAR2(30) not null,
+  operator_no     VARCHAR2(20),
+  compact_id      VARCHAR2(32),
+  remark          VARCHAR2(1000),
+  data_source     CHAR(4),
+  busi_type       CHAR(1),
+  sub_busi_type   VARCHAR2(3),
+  ds_date         CHAR(8),
+  sc_entrust_prop VARCHAR2(10),
+  unique_id       VARCHAR2(64),
+  sc_dict_info    VARCHAR2(2000),
+  ip              VARCHAR2(46),
+  mac             VARCHAR2(20),
+  mobile          VARCHAR2(20),
+  hdd             VARCHAR2(32),
+  quote_type      CHAR(1),
+  order_batch_no  VARCHAR2(30),
+  mobile_uuid     VARCHAR2(50),
+  mobile_imei     VARCHAR2(24),
+  mobile_imsi     VARCHAR2(20),
+  same_no         VARCHAR2(50),
+  cpu             VARCHAR2(50),
+  computer        VARCHAR2(50),
+  guid            VARCHAR2(50),
+  hd              VARCHAR2(50),
+  money_type      CHAR(1),
+  idfv            VARCHAR2(50),
+  uuid            VARCHAR2(32),
+  imei            VARCHAR2(32),
+  imsi            VARCHAR2(50),
+  rmpn            VARCHAR2(32),
+  umpn            VARCHAR2(32)
+)
+partition by range (BUSI_DATE)
+(
+  partition ENTRUST201501 values less than ('20150200')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201502 values less than ('20150300')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201503 values less than ('20150400')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201504 values less than ('20150500')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201505 values less than ('20150600')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201506 values less than ('20150700')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201507 values less than ('20150800')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201508 values less than ('20150900')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201509 values less than ('20151000')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201510 values less than ('20151100')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201511 values less than ('20151200')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201512 values less than ('20151300')
+    tablespace TS_HIST_2015,
+  partition ENTRUST201601 values less than ('20160200')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201602 values less than ('20160300')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201603 values less than ('20160400')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201604 values less than ('20160500')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201605 values less than ('20160600')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201606 values less than ('20160700')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201607 values less than ('20160800')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201608 values less than ('20160900')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201609 values less than ('20161000')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201610 values less than ('20161100')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201611 values less than ('20161200')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201612 values less than ('20161300')
+    tablespace TS_HIST_2016,
+  partition ENTRUST201701 values less than ('20170200')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201702 values less than ('20170300')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201703 values less than ('20170400')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201704 values less than ('20170500')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201705 values less than ('20170600')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201706 values less than ('20170700')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201707 values less than ('20170800')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201708 values less than ('20170900')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201709 values less than ('20171000')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201710 values less than ('20171100')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201711 values less than ('20171200')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201712 values less than ('20171300')
+    tablespace TS_HIST_2017,
+  partition ENTRUST201801 values less than ('20180200')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201802 values less than ('20180300')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201803 values less than ('20180400')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201804 values less than ('20180500')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201805 values less than ('20180600')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201806 values less than ('20180700')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201807 values less than ('20180800')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201808 values less than ('20180900')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201809 values less than ('20181000')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201810 values less than ('20181100')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201811 values less than ('20181200')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201812 values less than ('20181300')
+    tablespace TS_HIST_2018,
+  partition ENTRUST201901 values less than ('20190200')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201902 values less than ('20190300')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201903 values less than ('20190400')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201904 values less than ('20190500')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201905 values less than ('20190600')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201906 values less than ('20190700')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201907 values less than ('20190800')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201908 values less than ('20190900')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201909 values less than ('20191000')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201910 values less than ('20191100')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201911 values less than ('20191200')
+    tablespace TS_HIST_2019,
+  partition ENTRUST201912 values less than ('20191300')
+    tablespace TS_HIST_2019,
+  partition ENTRUST202001 values less than ('20200200')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202002 values less than ('20200300')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202003 values less than ('20200400')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202004 values less than ('20200500')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202005 values less than ('20200600')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202006 values less than ('20200700')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202007 values less than ('20200800')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202008 values less than ('20200900')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202009 values less than ('20201000')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202010 values less than ('20201100')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202011 values less than ('20201200')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202012 values less than ('20201300')
+    tablespace TS_HIST_2020,
+  partition ENTRUST202101 values less than ('20210200')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202102 values less than ('20210300')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202103 values less than ('20210400')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202104 values less than ('20210500')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202105 values less than ('20210600')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202106 values less than ('20210700')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202107 values less than ('20210800')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202108 values less than ('20210900')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202109 values less than ('20211000')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202110 values less than ('20211100')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202111 values less than ('20211200')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202112 values less than ('20211300')
+    tablespace TS_HIST_2021,
+  partition ENTRUST202201 values less than ('20220200')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202202 values less than ('20220300')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202203 values less than ('20220400')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202204 values less than ('20220500')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202205 values less than ('20220600')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202206 values less than ('20220700')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202207 values less than ('20220800')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202208 values less than ('20220900')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202209 values less than ('20221000')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202210 values less than ('20221100')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202211 values less than ('20221200')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202212 values less than ('20221300')
+    tablespace TS_HIST_2022,
+  partition ENTRUST202301 values less than ('20230200')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202302 values less than ('20230300')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202303 values less than ('20230400')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202304 values less than ('20230500')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202305 values less than ('20230600')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202306 values less than ('20230700')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202307 values less than ('20230800')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202308 values less than ('20230900')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202309 values less than ('20231000')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202310 values less than ('20231100')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202311 values less than ('20231200')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202312 values less than ('20231300')
+    tablespace TS_HIST_2023,
+  partition ENTRUST202401 values less than ('20240200')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202402 values less than ('20240300')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202403 values less than ('20240400')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202404 values less than ('20240500')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202405 values less than ('20240600')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202406 values less than ('20240700')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202407 values less than ('20240800')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202408 values less than ('20240900')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202409 values less than ('20241000')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202410 values less than ('20241100')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202411 values less than ('20241200')
+    tablespace TS_HIST_2024,
+  partition ENTRUST202412 values less than ('20241300')
+    tablespace TS_HIST_2024,
+  partition ENTRUSTMAX values less than (MAXVALUE)
+    tablespace TS_HIST
+);
+comment on table HIST.T_ENTRUST
+  is '委托历史表-V8.3.2.0';
+comment on column HIST.T_ENTRUST.busi_date
+  is '业务日期';
+comment on column HIST.T_ENTRUST.occur_time
+  is '发生时间';
+comment on column HIST.T_ENTRUST.entrust_no
+  is '委托编号';
+comment on column HIST.T_ENTRUST.client_id
+  is '客户号';
+comment on column HIST.T_ENTRUST.branch_no
+  is '分支机构';
+comment on column HIST.T_ENTRUST.fund_account
+  is '资金账户';
+comment on column HIST.T_ENTRUST.stock_account
+  is '证券账户';
+comment on column HIST.T_ENTRUST.report_account
+  is '申报账户';
+comment on column HIST.T_ENTRUST.market_no
+  is '市场代码1301';
+comment on column HIST.T_ENTRUST.stock_code
+  is '证券代码';
+comment on column HIST.T_ENTRUST.entrust_amount
+  is '委托数量';
+comment on column HIST.T_ENTRUST.entrust_price
+  is '委托价格';
+comment on column HIST.T_ENTRUST.deal_amount
+  is '成交数量';
+comment on column HIST.T_ENTRUST.deal_price
+  is '成交价格';
+comment on column HIST.T_ENTRUST.withdraw_amount
+  is '撤单数量';
+comment on column HIST.T_ENTRUST.deal_balance
+  is '成交金额';
+comment on column HIST.T_ENTRUST.clear_balance
+  is '清算金额';
+comment on column HIST.T_ENTRUST.entrust_bs
+  is '买卖方向1204';
+comment on column HIST.T_ENTRUST.entrust_way
+  is '委托方式1201';
+comment on column HIST.T_ENTRUST.entrust_type
+  is '委托类型1202';
+comment on column HIST.T_ENTRUST.entrust_status
+  is '委托状态1203';
+comment on column HIST.T_ENTRUST.entrust_station
+  is '委托站点';
+comment on column HIST.T_ENTRUST.entrust_prop
+  is '委托属性1200';
+comment on column HIST.T_ENTRUST.report_time
+  is '申报时间';
+comment on column HIST.T_ENTRUST.report_no
+  is '申报编号';
+comment on column HIST.T_ENTRUST.operator_no
+  is '操作员';
+comment on column HIST.T_ENTRUST.compact_id
+  is '合约编号';
+comment on column HIST.T_ENTRUST.remark
+  is '备注';
+comment on column HIST.T_ENTRUST.data_source
+  is '数据来源';
+comment on column HIST.T_ENTRUST.busi_type
+  is '业务类型';
+comment on column HIST.T_ENTRUST.sub_busi_type
+  is '业务类型子项';
+comment on column HIST.T_ENTRUST.ds_date
+  is '采集日期';
+comment on column HIST.T_ENTRUST.sc_entrust_prop
+  is '柜台委托属性';
+comment on column HIST.T_ENTRUST.unique_id
+  is '唯一客户编号';
+comment on column HIST.T_ENTRUST.sc_dict_info
+  is '字典原值';
+comment on column HIST.T_ENTRUST.ip
+  is '委托下单IP';
+comment on column HIST.T_ENTRUST.mac
+  is '委托下单地址';
+comment on column HIST.T_ENTRUST.mobile
+  is '委托下单手机';
+comment on column HIST.T_ENTRUST.hdd
+  is '硬盘序列号';
+comment on column HIST.T_ENTRUST.quote_type
+  is '报价类型（新三板做市用到，对应键值quote_type：1-全部；2-单边；3-双边；4-互报成交）';
+comment on column HIST.T_ENTRUST.order_batch_no
+  is '批次号（新三板做市用到，一次双向报价一个批次号）';
+comment on column HIST.T_ENTRUST.mobile_uuid
+  is '移动端uuid（湘财\反洗钱）';
+comment on column HIST.T_ENTRUST.mobile_imei
+  is '移动端imei（湘财\反洗钱）';
+comment on column HIST.T_ENTRUST.mobile_imsi
+  is '移动端imsi（湘财）';
+comment on column HIST.T_ENTRUST.same_no
+  is '委托撤单相同代码';
+comment on column HIST.T_ENTRUST.cpu
+  is 'CPU（中信建投个性化）';
+comment on column HIST.T_ENTRUST.computer
+  is '电脑编号（中信建投个性化）';
+comment on column HIST.T_ENTRUST.guid
+  is '全局唯一标识符（中信建投个性化）';
+comment on column HIST.T_ENTRUST.hd
+  is '硬盘序列号（中信建投个性化）';
+comment on column HIST.T_ENTRUST.money_type
+  is '币种1101';
+comment on column HIST.T_ENTRUST.idfv
+  is 'IOS设备广告识别符';
+comment on column HIST.T_ENTRUST.uuid
+  is 'UUID识别码';
+comment on column HIST.T_ENTRUST.imei
+  is '手机IMEI';
+comment on column HIST.T_ENTRUST.imsi
+  is '国际移动用户识别码';
+comment on column HIST.T_ENTRUST.rmpn
+  is 'RMPN注册手机号';
+comment on column HIST.T_ENTRUST.umpn
+  is '实际使用手机号码';
+alter table HIST.T_ENTRUST
+  add constraint PK_HIST_ENTRUST primary key (BUSI_DATE, ENTRUST_NO, BRANCH_NO, STOCK_ACCOUNT, MARKET_NO, STOCK_CODE, REPORT_NO);
+alter index HIST.PK_HIST_ENTRUST nologging;
+

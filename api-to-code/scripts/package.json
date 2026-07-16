@@ -1,0 +1,6 @@
+{
+  "name": "api-to-code-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic helpers for api-to-code skill (no runtime dependencies)"
+}

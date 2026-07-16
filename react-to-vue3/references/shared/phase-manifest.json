@@ -1,0 +1,162 @@
+{
+  "version": 3,
+  "comment": "phaseDoc + blockingReads = 改目标 src/** 前须 Read/ack；requiredRefs = 按需（任务触发）。",
+  "skillRootMarkers": ["SKILL.md", "phases/", "references/"],
+  "rstPhases": ["convert", "ui-parity", "fix", "assemble"],
+  "phases": {
+    "precheck": {
+      "label": "前置环境检查",
+      "phaseDoc": "phases/00-orchestrator.md",
+      "requiredReads": [
+        "SKILL.md",
+        "phases/00-orchestrator.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": [],
+      "scripts": ["scripts/pipeline/ksp-flow-cli.ts"]
+    },
+    "init": {
+      "label": "项目初始化",
+      "phaseDoc": "phases/01-init.md",
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/01-init.md"
+      ],
+      "requiredRefs": ["references/init/file_templates.md", "references/shared/spacing_shell_system.md"],
+      "requiredProjContext": [],
+      "scripts": ["scripts/init/ksp-project-initializer.ts", "scripts/verify/ksp-verifier.ts"]
+    },
+    "analyze": {
+      "label": "智能分析",
+      "phaseDoc": "phases/02-analyze.md",
+      "blockingReads": [
+        "references/analyze/analyze_execution_constraints.md",
+        "references/analyze/stage_b_source_reading.md",
+        "references/shared/spacing_shell_system.md"
+      ],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/02-analyze.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": [],
+      "scripts": ["scripts/analyze/ksp-intelligent-analyzer.ts", "scripts/verify/ksp-verifier.ts"]
+    },
+    "convert": {
+      "label": "分批组件转换",
+      "phaseDoc": "phases/03-convert.md",
+      "blockingReads": [
+        "references/convert/README.md",
+        "references/convert/convert_parity_gates.md",
+        "references/convert/ksp_path_mapping.md",
+        "references/convert/interaction_subtree_parity.md",
+        "references/orchestrator/convert_batch_workflow.md",
+        "references/shared/dual_source_style_truth.md",
+        "references/shared/spacing_shell_system.md"
+      ],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "references/shared/mandatory_preload.md",
+        "phases/00-orchestrator.md",
+        "phases/03-convert.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": [
+        "analyze/migrate-task-approved.md",
+        "analyze/INTERACTION_ANALYSIS.md",
+        "analyze/UI_PARITY_BASELINE.md",
+        "analyze/SOURCE_PROJECT_CONTEXT.md",
+        "analyze/TARGET_PROJECT_CONTEXT.md"
+      ],
+      "scripts": ["scripts/convert/ksp-atomic-converter.ts", "scripts/verify/ksp-verifier.ts"]
+    },
+    "ui-parity": {
+      "label": "UI/像素对齐",
+      "phaseDoc": "phases/04-ui-parity.md",
+      "blockingReads": [
+        "references/orchestrator/automated_parity_gate.md",
+        "references/ui-parity/ui_parity_user_guide.md",
+        "references/ui-parity/l4_dual_layer_closure.md",
+        "references/ui-parity/structure_first_ops_parity.md",
+        "references/ui-parity/heterogeneous_subtree_family_parity.md",
+        "references/ui-parity/react_interaction_inventory_protocol.md",
+        "references/shared/dual_source_style_truth.md",
+        "references/shared/spacing_shell_system.md"
+      ],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/04-ui-parity.md"
+      ],
+      "requiredRefs": [
+        "references/orchestrator/automated_parity_gate.md",
+        "references/shared/agent_boot_protocol.md"
+      ],
+      "requiredProjContext": [
+        "analyze/UI_PARITY_TASKS.md",
+        "analyze/UI_PARITY_RISKS.md",
+        "convert/validation-report-convert.md"
+      ],
+      "scripts": ["scripts/pipeline/ksp-migrate-manager.ts"]
+    },
+    "fix": {
+      "label": "错误修复",
+      "phaseDoc": "phases/05-fix.md",
+      "blockingReads": ["references/fix/fix_rules.md"],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/05-fix.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": ["ui-parity/validation-report-ui-parity.md"],
+      "scripts": ["scripts/fix/ksp-auto-fixer.ts", "scripts/verify/ksp-verifier.ts"]
+    },
+    "assemble": {
+      "label": "项目组装",
+      "phaseDoc": "phases/06-assemble.md",
+      "blockingReads": ["references/assemble/assembly_spec.md"],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/06-assemble.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": ["analyze/TARGET_PROJECT_CONTEXT.md", "fix/validation-report-fix.md", "ui-parity/UI_SHELL_INTEGRATION_CHECK.md"],
+      "scripts": ["scripts/assemble/ksp-auto-assembler.ts", "scripts/verify/ksp-verifier.ts"]
+    },
+    "verify": {
+      "label": "全项目终验",
+      "phaseDoc": "phases/07-verify.md",
+      "blockingReads": [
+        "references/verify/human_gate.md",
+        "references/verify/verification_spec.md"
+      ],
+      "requiredReads": [
+        "SKILL.md",
+        "references/spec/README.md",
+        "phases/00-orchestrator.md",
+        "phases/07-verify.md"
+      ],
+      "requiredRefs": [],
+      "requiredProjContext": ["assemble/validation-report-assemble.md"],
+      "scripts": ["scripts/verify/ksp-verifier.ts"]
+    },
+    "deliver": {
+      "label": "最终交付",
+      "phaseDoc": "phases/00-orchestrator.md",
+      "requiredReads": ["SKILL.md", "phases/00-orchestrator.md"],
+      "requiredRefs": [],
+      "requiredProjContext": ["verify/validation-report-verify.md"],
+      "scripts": []
+    }
+  }
+}
